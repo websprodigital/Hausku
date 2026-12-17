@@ -1129,22 +1129,47 @@
     }
 
     @media (max-width: 860px) {
+      .member-portal-page {
+        padding: 0 10px;
+        margin: 14px auto 32px;
+      }
+
+      .member-portal-header {
+        padding: 14px 16px;
+      }
+
       .member-portal-body {
-        grid-template-columns: 1fr;
+        grid-template-columns: 184px minmax(0, 1fr);
+      }
+
+      .member-portal-body.sidebar-collapsed {
+        grid-template-columns: 60px minmax(0, 1fr);
       }
 
       .member-nav {
-        flex-direction: row;
-        overflow-x: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border-soft);
-        padding: 10px 12px;
+        flex-direction: column;
+        border-right: 1px solid var(--border-soft);
+        border-bottom: none;
+        padding: 10px 6px;
+        overflow-y: auto;
+        overflow-x: hidden;
       }
 
       .member-nav-btn {
-        width: auto;
-        white-space: nowrap;
-        flex-shrink: 0;
+        width: 100%;
+        padding: 9px 8px;
+        font-size: 0.78rem;
+        gap: 8px;
+        white-space: normal;
+      }
+
+      .member-nav-label {
+        line-height: 1.25;
+      }
+
+      .member-content {
+        padding: 16px 14px;
+        min-width: 0;
       }
 
       .member-kpi-grid {
@@ -1160,9 +1185,45 @@
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
+      .member-portal-body {
+        grid-template-columns: 144px minmax(0, 1fr);
+      }
+
+      .member-portal-body.sidebar-collapsed {
+        grid-template-columns: 56px minmax(0, 1fr);
+      }
+
+      .member-nav-btn {
+        padding: 8px 6px;
+        font-size: 0.73rem;
+        gap: 6px;
+      }
+
+      .member-nav-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .member-nav-icon svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .member-content {
+        padding: 14px 10px;
+      }
+
+      .member-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
       .marketing-kit-grid {
         grid-template-columns: 1fr;
+      }
+
+      #bonus-withdraw-form {
+        grid-template-columns: 1fr !important;
       }
     }
 
