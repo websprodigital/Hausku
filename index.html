@@ -108,27 +108,41 @@
     }
 
     /* ==========================================================================
-       STICKY TOP MENU: HANYA Nama Merk HAUSKU & Tombol Keranjang Pembelian
+       STICKY TOP MENU: Forest Green, White Text, HAUSKU + Search | ID/EN + Sign In | Keranjang
        ========================================================================== */
     .sticky-header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.90);
+      background: linear-gradient(
+        90deg,
+        rgba(11, 59, 32, 0.96) 0%,
+        rgba(16, 78, 43, 0.96) 52%,
+        rgba(13, 66, 36, 0.96) 100%
+      );
       backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border-bottom: 1px solid rgba(11, 51, 28, 0.10);
-      box-shadow: 0 4px 20px rgba(7, 36, 20, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 24px rgba(7, 36, 20, 0.20);
+      color: #ffffff;
     }
 
     .header-inner {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 13px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 0;
     }
 
     .brand-logo {
@@ -136,7 +150,8 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text-primary);
+      color: #ffffff;
+      flex-shrink: 0;
       transition: transform 0.2s ease;
     }
 
@@ -148,12 +163,12 @@
       width: 36px;
       height: 36px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #ffffff 0%, #dcfce7 100%);
-      border: 1px solid rgba(22, 163, 74, 0.22);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
 
     .brand-mark svg {
@@ -163,18 +178,116 @@
 
     .brand-name {
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--green-950);
+      color: #ffffff;
       line-height: 1;
     }
 
-    /* Header Right Menu Group: Sign In | Divider | Keranjang */
+    /* Search Product Box beside HAUSKU */
+    .header-search {
+      position: relative;
+      flex: 0 1 290px;
+      min-width: 165px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search-icon {
+      position: absolute;
+      left: 13px;
+      width: 17px;
+      height: 17px;
+      color: rgba(255, 255, 255, 0.82);
+      pointer-events: none;
+    }
+
+    .header-search-input {
+      width: 100%;
+      padding: 9px 34px 9px 38px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .header-search-input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .header-search-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(134, 239, 172, 0.88);
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.24);
+    }
+
+    .header-search-clear {
+      position: absolute;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.9rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .header-search-clear:hover {
+      background: rgba(255, 255, 255, 0.36);
+    }
+
+    /* Header Right Menu Group: ID/EN | Sign In | Divider | Keranjang */
     .header-actions {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    /* Language Switcher (ID / EN) */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     }
 
     .header-menu-divider {
@@ -183,9 +296,9 @@
       border-radius: 999px;
       background: linear-gradient(
         180deg,
-        rgba(11, 51, 28, 0.08) 0%,
-        rgba(11, 51, 28, 0.34) 50%,
-        rgba(11, 51, 28, 0.08) 100%
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.58) 50%,
+        rgba(255, 255, 255, 0.12) 100%
       );
       flex-shrink: 0;
     }
@@ -193,28 +306,27 @@
     .signin-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 7px;
+      padding: 9px 15px;
       border-radius: var(--radius-pill);
-      border: 1.5px solid rgba(11, 51, 28, 0.16);
-      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: var(--green-950);
+      color: #ffffff;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(7, 36, 20, 0.06);
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .signin-trigger:hover {
-      background: #ffffff;
-      border-color: var(--green-600);
-      color: var(--green-800);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.58);
+      color: #ffffff;
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.14);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
     }
 
     .signin-trigger:active {
@@ -222,14 +334,14 @@
     }
 
     .signin-trigger.is-signed-in {
-      background: var(--green-50);
-      border-color: rgba(22, 163, 74, 0.36);
-      padding: 7px 14px 7px 8px;
+      background: rgba(34, 197, 94, 0.24);
+      border-color: rgba(134, 239, 172, 0.55);
+      padding: 6px 13px 6px 7px;
     }
 
     .signin-icon {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
     }
 
@@ -237,7 +349,7 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 800;
@@ -248,10 +360,32 @@
     }
 
     .signin-label {
-      max-width: 110px;
+      max-width: 96px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .empty-search-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-search-state h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      color: var(--green-950);
+    }
+
+    .empty-search-state p {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
     }
 
     /* Auth Modal */
@@ -461,21 +595,21 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 18px;
+      gap: 8px;
+      padding: 9px 16px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      color: var(--green-950);
+      background: linear-gradient(135deg, #135d34 0%, #0d4525 100%);
+      color: #ffffff;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.91rem;
       letter-spacing: 0.01em;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
       transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .cart-icon {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       flex-shrink: 0;
     }
 
@@ -484,8 +618,8 @@
       height: 24px;
       padding: 0 7px;
       border-radius: var(--radius-pill);
-      background: var(--green-100);
-      color: var(--green-800);
+      background: rgba(255, 255, 255, 0.20);
+      color: #ffffff;
       font-size: 0.8rem;
       font-weight: 800;
       display: inline-flex;
@@ -1658,10 +1792,36 @@
       }
     }
 
+    @media (max-width: 860px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+      }
+
+      .header-left {
+        display: contents;
+      }
+
+      .brand-logo {
+        order: 1;
+      }
+
+      .header-actions {
+        order: 2;
+        margin-left: auto;
+      }
+
+      .header-search {
+        order: 3;
+        flex: 1 0 100%;
+        max-width: none;
+      }
+    }
+
     @media (max-width: 600px) {
       .header-inner {
         padding: 11px 14px;
-        gap: 10px;
+        gap: 9px 10px;
       }
 
       .brand-name {
@@ -1669,7 +1829,12 @@
       }
 
       .header-actions {
-        gap: 9px;
+        gap: 7px;
+      }
+
+      .lang-btn {
+        padding: 5px 8px;
+        font-size: 0.72rem;
       }
 
       .header-menu-divider {
@@ -1677,19 +1842,19 @@
       }
 
       .signin-trigger {
-        padding: 8px 12px;
-        font-size: 0.84rem;
-        gap: 6px;
+        padding: 7px 10px;
+        font-size: 0.8rem;
+        gap: 5px;
       }
 
       .signin-trigger.is-signed-in {
-        padding: 6px 10px 6px 6px;
+        padding: 5px 9px 5px 5px;
       }
 
       .cart-trigger-surface {
-        padding: 8px 12px;
-        font-size: 0.84rem;
-        gap: 6px;
+        padding: 7px 11px;
+        font-size: 0.8rem;
+        gap: 5px;
       }
 
       .hero-section {
@@ -1724,26 +1889,42 @@
   </style>
 </head>
 <body>
-  <!-- Sticky Top Menu: Nama Merk HAUSKU + Menu Sign In | Pemisah | Tombol Keranjang Pembelian -->
+  <!-- Sticky Top Menu: Green Forest + White Text | HAUSKU + Search Product | ID/EN + Sign In | Pemisah | Keranjang -->
   <header class="sticky-header" id="top-header">
     <div class="header-inner">
-      <a href="#top" class="brand-logo" id="brand-logo" aria-label="HAUSKU Beranda">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 3C14 3 6.5 11.2 6.5 17.2C6.5 21.5 9.85 25 14 25C18.15 25 21.5 21.5 21.5 17.2C21.5 11.2 14 3 14 3Z" fill="url(#leafGrad)"/>
-            <path d="M14 9.5V21.5M14 14.5L17.8 11.8M14 17.5L10.5 15.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs>
-              <linearGradient id="leafGrad" x1="6.5" y1="3" x2="21.5" y2="25" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#4ade80"/>
-                <stop offset="1" stop-color="#15803d"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
-        <span class="brand-name">HAUSKU</span>
-      </a>
+      <div class="header-left">
+        <a href="#top" class="brand-logo" id="brand-logo" aria-label="HAUSKU Beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 3C14 3 6.5 11.2 6.5 17.2C6.5 21.5 9.85 25 14 25C18.15 25 21.5 21.5 21.5 17.2C21.5 11.2 14 3 14 3Z" fill="url(#leafGrad)"/>
+              <path d="M14 9.5V21.5M14 14.5L17.8 11.8M14 17.5L10.5 15.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="leafGrad" x1="6.5" y1="3" x2="21.5" y2="25" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#86efac"/>
+                  <stop offset="1" stop-color="#22c55e"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-name">HAUSKU</span>
+        </a>
 
-      <div class="header-actions" role="navigation" aria-label="Menu Sign In dan Keranjang Pembelian">
+        <form class="header-search" id="product-search-form" role="search">
+          <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input type="search" class="header-search-input" id="product-search-input" placeholder="Cari produk botol..." aria-label="Cari produk HAUSKU" autocomplete="off" />
+          <button type="button" class="header-search-clear" id="search-clear-btn" aria-label="Hapus pencarian" hidden>&times;</button>
+        </form>
+      </div>
+
+      <div class="header-actions" role="navigation" aria-label="Pilihan Bahasa, Sign In, dan Keranjang Pembelian">
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Pilih Bahasa">
+          <button type="button" class="lang-btn active" id="lang-btn-id" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" id="lang-btn-en" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
         <button type="button" class="signin-trigger" id="signin-button" aria-label="Sign In Akun HAUSKU" aria-controls="auth-modal" aria-expanded="false">
           <span class="signin-avatar" id="signin-avatar" hidden></span>
           <svg class="signin-icon" id="signin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1764,7 +1945,7 @@
               <circle cx="18" cy="20" r="1.5"></circle>
               <path d="M2.5 3.5h2.8l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6l1.5-7.7H6.2"></path>
             </svg>
-            <span class="cart-label">Keranjang</span>
+            <span class="cart-label" id="header-cart-label">Keranjang</span>
             <span class="cart-count-badge" id="cart-count-badge">0</span>
           </span>
         </button>
@@ -1777,38 +1958,38 @@
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-eyebrow">Fresh Bottled Beverages • Kemasan 1 Botol</p>
-          <h1 class="hero-title">Segarnya HAUSKU, Langsung dalam 1 Botol.</h1>
-          <p class="hero-subtitle">
+          <p class="hero-eyebrow" data-i18n="heroEyebrow">Fresh Bottled Beverages • Kemasan 1 Botol</p>
+          <h1 class="hero-title" data-i18n="heroTitle">Segarnya HAUSKU, Langsung dalam 1 Botol.</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
             Diracik segar setiap pagi dari buah, matcha, dan bahan alami pilihan. Praktis dalam kemasan 1 botol dingin siap menemani harimu tanpa bahan pengawet.
           </p>
           <div class="hero-actions">
             <a href="#katalog" class="btn-primary" id="hero-cta-menu">
-              <span>Pilih Varian Botol</span>
+              <span data-i18n="heroCta">Pilih Varian Botol</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M10 4v12m0 0l-4.5-4.5M10 16l4.5-4.5"/>
               </svg>
             </a>
             <div class="hero-promo-note">
               <span class="promo-dot" aria-hidden="true"></span>
-              <span>Gratis ongkir min. Rp 50.000</span>
+              <span data-i18n="heroPromo">Gratis ongkir min. Rp 50.000</span>
             </div>
           </div>
 
           <div class="hero-highlights">
             <div class="highlight-item">
-              <strong>100% Alami</strong>
-              <span>Tanpa pengawet &amp; pewarna</span>
+              <strong data-i18n="hl1Title">100% Alami</strong>
+              <span data-i18n="hl1Desc">Tanpa pengawet &amp; pewarna</span>
             </div>
             <div class="highlight-divider" aria-hidden="true"></div>
             <div class="highlight-item">
-              <strong>Kemasan 1 Botol</strong>
-              <span>Segel higienis 250–300 ml</span>
+              <strong data-i18n="hl2Title">Kemasan 1 Botol</strong>
+              <span data-i18n="hl2Desc">Segel higienis 250–300 ml</span>
             </div>
             <div class="highlight-divider" aria-hidden="true"></div>
             <div class="highlight-item">
-              <strong>Kirim Dingin</strong>
-              <span>Fresh dibuat hari ini</span>
+              <strong data-i18n="hl3Title">Kirim Dingin</strong>
+              <span data-i18n="hl3Desc">Fresh dibuat hari ini</span>
             </div>
           </div>
         </div>
@@ -1831,11 +2012,11 @@
       <div class="container">
         <div class="catalog-header">
           <div>
-            <h2 class="section-title">Menu Kemasan 1 Botol</h2>
-            <p class="section-desc">Pilih varian favoritmu, klik tambah, dan selesaikan pesanan langsung lewat tombol keranjang di atas.</p>
+            <h2 class="section-title" data-i18n="catalogTitle">Menu Kemasan 1 Botol</h2>
+            <p class="section-desc" data-i18n="catalogDesc">Pilih varian favoritmu, klik tambah, dan selesaikan pesanan langsung lewat tombol keranjang di atas.</p>
           </div>
           <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Filter kategori minuman">
-            <button type="button" class="cat-tab active" data-category="semua" role="tab" aria-selected="true">Semua (6)</button>
+            <button type="button" class="cat-tab active" data-category="semua" role="tab" aria-selected="true" data-i18n="catAll">Semua (6)</button>
             <button type="button" class="cat-tab" data-category="cold-pressed" role="tab" aria-selected="false">Cold-Pressed</button>
             <button type="button" class="cat-tab" data-category="creamy" role="tab" aria-selected="false">Creamy Oat</button>
             <button type="button" class="cat-tab" data-category="fruity" role="tab" aria-selected="false">Fresh Fruity</button>
@@ -1852,9 +2033,9 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <strong>HAUSKU</strong>
-        <span>Fresh 1-Bottle Beverages • Dibuat Segar Setiap Hari</span>
+        <span data-i18n="footerTagline">Fresh 1-Bottle Beverages • Dibuat Segar Setiap Hari</span>
       </div>
-      <p class="footer-copy">&copy; 2026 HAUSKU Indonesia. Semua kemasan botol higienis &amp; siap minum.</p>
+      <p class="footer-copy" data-i18n="footerCopy">&copy; 2026 HAUSKU Indonesia. Semua kemasan botol higienis &amp; siap minum.</p>
     </div>
   </footer>
 
@@ -1865,7 +2046,7 @@
   <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
     <div class="drawer-header">
       <div>
-        <h2 id="cart-drawer-title">Keranjang Pembelian</h2>
+        <h2 id="cart-drawer-title" data-i18n="cartTitle">Keranjang Pembelian</h2>
         <p class="drawer-subtitle" id="drawer-item-summary">0 botol dipilih</p>
       </div>
       <button type="button" class="icon-close-btn" id="close-cart-btn" aria-label="Tutup Keranjang">
@@ -1893,9 +2074,9 @@
               <path d="M21 29h6"/>
             </svg>
           </div>
-          <h3>Keranjang Masih Kosong</h3>
-          <p>Yuk pilih minuman HAUSKU kemasan 1 botol favoritmu yang dingin dan menyegarkan!</p>
-          <button type="button" class="btn-secondary" id="browse-menu-btn">Lihat Menu Botol</button>
+          <h3 data-i18n="emptyCartTitle">Keranjang Masih Kosong</h3>
+          <p data-i18n="emptyCartDesc">Yuk pilih minuman HAUSKU kemasan 1 botol favoritmu yang dingin dan menyegarkan!</p>
+          <button type="button" class="btn-secondary" id="browse-menu-btn" data-i18n="browseMenuBtn">Lihat Menu Botol</button>
         </div>
 
         <div class="cart-items-list" id="cart-items-list"></div>
@@ -1906,37 +2087,37 @@
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12.5 5l-5 5 5 5"/>
           </svg>
-          <span>Kembali ke Daftar Botol</span>
+          <span data-i18n="backToCart">Kembali ke Daftar Botol</span>
         </button>
 
-        <h3 class="checkout-section-heading">Data Pengiriman</h3>
+        <h3 class="checkout-section-heading" data-i18n="shippingInfoTitle">Data Pengiriman</h3>
 
         <div class="form-group">
-          <label for="customer-name">Nama Pemesan <span class="req">*</span></label>
+          <label for="customer-name"><span data-i18n="labelName">Nama Pemesan</span> <span class="req">*</span></label>
           <input type="text" id="customer-name" name="name" placeholder="Contoh: Rina Sari" required autocomplete="name" />
         </div>
 
         <div class="form-group">
-          <label for="customer-phone">Nomor WhatsApp <span class="req">*</span></label>
+          <label for="customer-phone"><span data-i18n="labelPhone">Nomor WhatsApp</span> <span class="req">*</span></label>
           <input type="tel" id="customer-phone" name="phone" placeholder="Contoh: 081234567890" required autocomplete="tel" />
         </div>
 
         <div class="form-group">
-          <label for="customer-address">Alamat Pengiriman <span class="req">*</span></label>
+          <label for="customer-address"><span data-i18n="labelAddress">Alamat Pengiriman</span> <span class="req">*</span></label>
           <textarea id="customer-address" name="address" rows="3" placeholder="Jl. Melati No. 12, RT 02/RW 04, Jakarta Selatan" required></textarea>
         </div>
 
         <div class="form-group">
-          <label>Metode Pembayaran</label>
+          <label data-i18n="labelPayment">Metode Pembayaran</label>
           <div class="payment-options">
             <label class="payment-option"><input type="radio" name="payment" value="QRIS" checked /><span>QRIS</span></label>
-            <label class="payment-option"><input type="radio" name="payment" value="Transfer Bank" /><span>Transfer Bank</span></label>
+            <label class="payment-option"><input type="radio" name="payment" value="Transfer Bank" /><span data-i18n="payTransfer">Transfer Bank</span></label>
             <label class="payment-option"><input type="radio" name="payment" value="COD (Bayar di Tempat)" /><span>COD</span></label>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="customer-notes">Catatan Pesanan (Opsional)</label>
+          <label for="customer-notes" data-i18n="labelNotes">Catatan Pesanan (Opsional)</label>
           <input type="text" id="customer-notes" name="notes" placeholder="Misal: Minta sangat dingin / kurangi manis" />
         </div>
 
@@ -1947,26 +2128,26 @@
     <div class="drawer-footer" id="drawer-footer" hidden>
       <div class="summary-rows">
         <div class="summary-row">
-          <span>Subtotal (<span id="summary-qty">0</span> botol)</span>
+          <span><span data-i18n="subtotalLabel">Subtotal</span> (<span id="summary-qty">0</span> <span data-i18n="bottleUnitPlural">botol</span>)</span>
           <span id="summary-subtotal">Rp 0</span>
         </div>
         <div class="summary-row">
-          <span>Ongkos Kirim</span>
+          <span data-i18n="shippingLabel">Ongkos Kirim</span>
           <span id="summary-shipping">Rp 8.000</span>
         </div>
         <div class="summary-row summary-total">
-          <span>Total Pembayaran</span>
+          <span data-i18n="totalLabel">Total Pembayaran</span>
           <strong id="summary-total">Rp 0</strong>
         </div>
       </div>
 
       <div class="drawer-footer-actions" id="cart-step-actions">
-        <button type="button" class="btn-ghost-danger" id="clear-cart-btn">Kosongkan</button>
-        <button type="button" class="btn-primary flex-1" id="proceed-checkout-btn">Lanjut Pesan</button>
+        <button type="button" class="btn-ghost-danger" id="clear-cart-btn" data-i18n="clearCartBtn">Kosongkan</button>
+        <button type="button" class="btn-primary flex-1" id="proceed-checkout-btn" data-i18n="proceedCheckoutBtn">Lanjut Pesan</button>
       </div>
 
       <div class="drawer-footer-actions" id="checkout-step-actions" hidden>
-        <button type="submit" form="checkout-form" class="btn-primary w-full" id="confirm-order-btn">
+        <button type="submit" form="checkout-form" class="btn-primary w-full" id="confirm-order-btn" data-i18n="confirmOrderBtn">
           Konfirmasi Pesanan
         </button>
       </div>
@@ -1981,16 +2162,16 @@
           <path d="M6 14.5l5.2 5.2L22 9"/>
         </svg>
       </div>
-      <h2 id="receipt-title">Pesanan HAUSKU Diterima!</h2>
-      <p class="receipt-subtitle">Pesanan botol segarmu sedang kami siapkan dalam keadaan dingin.</p>
+      <h2 id="receipt-title" data-i18n="receiptTitle">Pesanan HAUSKU Diterima!</h2>
+      <p class="receipt-subtitle" data-i18n="receiptSubtitle">Pesanan botol segarmu sedang kami siapkan dalam keadaan dingin.</p>
 
       <div class="receipt-details" id="receipt-details"></div>
 
       <div class="receipt-actions">
-        <button type="button" class="btn-secondary" id="copy-order-btn">Salin Ringkasan</button>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="wa-order-link">Kirim ke WhatsApp</a>
+        <button type="button" class="btn-secondary" id="copy-order-btn" data-i18n="copyOrderBtn">Salin Ringkasan</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="wa-order-link" data-i18n="waOrderBtn">Kirim ke WhatsApp</a>
       </div>
-      <button type="button" class="receipt-done-btn" id="new-order-btn">Selesai &amp; Pesan Lagi</button>
+      <button type="button" class="receipt-done-btn" id="new-order-btn" data-i18n="newOrderBtn">Selesai &amp; Pesan Lagi</button>
     </div>
   </div>
 
@@ -2012,54 +2193,54 @@
       <!-- Guest View: Sign In / Daftar -->
       <div id="auth-guest-view">
         <div class="auth-tabs" role="tablist" aria-label="Pilih Masuk atau Daftar">
-          <button type="button" class="auth-tab active" id="tab-signin" data-auth-mode="signin" role="tab" aria-selected="true">Sign In</button>
-          <button type="button" class="auth-tab" id="tab-signup" data-auth-mode="signup" role="tab" aria-selected="false">Daftar Baru</button>
+          <button type="button" class="auth-tab active" id="tab-signin" data-auth-mode="signin" role="tab" aria-selected="true" data-i18n="tabSignin">Sign In</button>
+          <button type="button" class="auth-tab" id="tab-signup" data-auth-mode="signup" role="tab" aria-selected="false" data-i18n="tabSignup">Daftar Baru</button>
         </div>
 
         <form id="signin-form" novalidate>
           <div class="form-group">
-            <label for="signin-identifier">Email atau No. WhatsApp <span class="req">*</span></label>
+            <label for="signin-identifier"><span data-i18n="authIdentifierLabel">Email atau No. WhatsApp</span> <span class="req">*</span></label>
             <input type="text" id="signin-identifier" placeholder="Contoh: rina@email.com atau 081234567890" required autocomplete="username" />
           </div>
           <div class="form-group">
-            <label for="signin-password">Kata Sandi <span class="req">*</span></label>
+            <label for="signin-password"><span data-i18n="authPasswordLabel">Kata Sandi</span> <span class="req">*</span></label>
             <input type="password" id="signin-password" placeholder="Masukkan kata sandi" required autocomplete="current-password" />
           </div>
           <p class="form-error" id="signin-error" role="alert" hidden></p>
-          <button type="submit" class="btn-primary w-full" id="signin-submit-btn" style="margin-top: 12px;">Sign In</button>
+          <button type="submit" class="btn-primary w-full" id="signin-submit-btn" style="margin-top: 12px;" data-i18n="tabSignin">Sign In</button>
         </form>
 
         <form id="signup-form" hidden novalidate>
           <div class="form-group">
-            <label for="signup-name">Nama Lengkap <span class="req">*</span></label>
+            <label for="signup-name"><span data-i18n="authNameLabel">Nama Lengkap</span> <span class="req">*</span></label>
             <input type="text" id="signup-name" placeholder="Contoh: Rina Sari" required autocomplete="name" />
           </div>
           <div class="form-group">
-            <label for="signup-identifier">Email atau No. WhatsApp <span class="req">*</span></label>
+            <label for="signup-identifier"><span data-i18n="authIdentifierLabel">Email atau No. WhatsApp</span> <span class="req">*</span></label>
             <input type="text" id="signup-identifier" placeholder="Contoh: rina@email.com atau 081234567890" required autocomplete="username" />
           </div>
           <div class="form-group">
-            <label for="signup-phone">Nomor WhatsApp (Opsional)</label>
+            <label for="signup-phone" data-i18n="authPhoneOptLabel">Nomor WhatsApp (Opsional)</label>
             <input type="tel" id="signup-phone" placeholder="Contoh: 081234567890" autocomplete="tel" />
           </div>
           <div class="form-group">
-            <label for="signup-address">Alamat Pengiriman (Opsional)</label>
+            <label for="signup-address" data-i18n="authAddrOptLabel">Alamat Pengiriman (Opsional)</label>
             <input type="text" id="signup-address" placeholder="Jl. Melati No. 12, Jakarta Selatan" />
           </div>
           <div class="form-group">
-            <label for="signup-password">Buat Kata Sandi <span class="req">*</span></label>
+            <label for="signup-password"><span data-i18n="authNewPasswordLabel">Buat Kata Sandi</span> <span class="req">*</span></label>
             <input type="password" id="signup-password" placeholder="Minimal 6 karakter" required autocomplete="new-password" />
           </div>
           <p class="form-error" id="signup-error" role="alert" hidden></p>
-          <button type="submit" class="btn-primary w-full" id="signup-submit-btn" style="margin-top: 12px;">Daftar &amp; Masuk</button>
+          <button type="submit" class="btn-primary w-full" id="signup-submit-btn" style="margin-top: 12px;" data-i18n="signupSubmitBtn">Daftar &amp; Masuk</button>
         </form>
       </div>
 
       <!-- Signed-in Account View -->
       <div id="auth-account-view" hidden>
         <div class="account-summary-box" id="account-summary-box"></div>
-        <p class="account-hint">Data nama, nomor WhatsApp, dan alamat Anda akan terisi otomatis saat checkout keranjang.</p>
-        <button type="button" class="btn-ghost-danger w-full" id="signout-btn">Keluar (Sign Out)</button>
+        <p class="account-hint" data-i18n="accountHint">Data nama, nomor WhatsApp, dan alamat Anda akan terisi otomatis saat checkout keranjang.</p>
+        <button type="button" class="btn-ghost-danger w-full" id="signout-btn" data-i18n="signoutBtn">Keluar (Sign Out)</button>
       </div>
     </div>
   </div>
@@ -2336,43 +2517,75 @@
     }
 
     function renderProducts() {
-      const filtered =
-        activeCategory === 'semua'
-          ? PRODUCTS
-          : PRODUCTS.filter((p) => p.category === activeCategory);
+      const q = (searchQuery || '').trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === 'semua' || p.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const localized = getLocalizedProduct(p);
+        const haystack = `${p.name} ${p.desc} ${localized.desc} ${p.badge} ${localized.badge} ${p.category} ${p.volume}`.toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = `
+          <div class="empty-search-state">
+            <h3>${t('noSearchTitle')}</h3>
+            <p>${t('noSearchDesc').replace('{q}', escapeHtml(searchQuery.trim()))}</p>
+            <button type="button" class="btn-secondary" id="reset-search-btn">${t('resetSearchBtn')}</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('reset-search-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            searchQuery = '';
+            productSearchInput.value = '';
+            searchClearBtn.hidden = true;
+            activeCategory = 'semua';
+            categoryTabs.querySelectorAll('.cat-tab').forEach((tab) => {
+              const isAll = tab.dataset.category === 'semua';
+              tab.classList.toggle('active', isAll);
+              tab.setAttribute('aria-selected', String(isAll));
+            });
+            renderProducts();
+          });
+        }
+        return;
+      }
 
       productGrid.innerHTML = filtered
         .map((product) => {
+          const localized = getLocalizedProduct(product);
           const qty = cart[product.id] || 0;
           const actionHtml =
             qty > 0
               ? `
-                <div class="qty-stepper" aria-label="Jumlah ${product.name}">
-                  <button type="button" class="qty-btn" data-action="dec" data-id="${product.id}" aria-label="Kurangi ${product.name}">&minus;</button>
+                <div class="qty-stepper" aria-label="${t('qtyAria')} ${product.name}">
+                  <button type="button" class="qty-btn" data-action="dec" data-id="${product.id}" aria-label="${t('decAria')} ${product.name}">&minus;</button>
                   <span class="qty-count">${qty}</span>
-                  <button type="button" class="qty-btn" data-action="inc" data-id="${product.id}" aria-label="Tambah ${product.name}">+</button>
+                  <button type="button" class="qty-btn" data-action="inc" data-id="${product.id}" aria-label="${t('incAria')} ${product.name}">+</button>
                 </div>
               `
               : `
                 <button type="button" class="add-btn" data-action="add" data-id="${product.id}" id="add-btn-${product.id}">
-                  <span>+ Tambah</span>
+                  <span>${t('addBtn')}</span>
                 </button>
               `;
 
           return `
             <article class="product-card" data-product-id="${product.id}">
               <div class="product-media">
-                <img src="${product.image}" alt="HAUSKU ${product.name} ${product.volume}" class="product-img" loading="lazy" />
-                <span class="product-badge">${product.badge}</span>
-                <span class="product-size-tag">${product.volume}</span>
+                <img src="${product.image}" alt="HAUSKU ${product.name} ${localized.volume}" class="product-img" loading="lazy" />
+                <span class="product-badge">${localized.badge}</span>
+                <span class="product-size-tag">${localized.volume}</span>
               </div>
               <div class="product-content">
                 <h3 class="product-name">${product.name}</h3>
-                <p class="product-desc">${product.desc}</p>
+                <p class="product-desc">${localized.desc}</p>
                 <div class="product-footer">
                   <div class="price-block">
                     <span class="price-value">${formatRupiah(product.price)}</span>
-                    <span class="price-unit">/ 1 botol</span>
+                    <span class="price-unit">${t('perBottleUnit')}</span>
                   </div>
                   ${actionHtml}
                 </div>
@@ -2389,10 +2602,10 @@
 
       if (totalQty > 0) {
         cartButton.classList.add('has-order');
-        cartButton.setAttribute('aria-label', `Buka Keranjang Pembelian, ${totalQty} botol dipesan`);
+        cartButton.setAttribute('aria-label', `${t('cartLabel')}, ${totalQty} ${t('bottleUnitPlural')}`);
       } else {
         cartButton.classList.remove('has-order');
-        cartButton.setAttribute('aria-label', 'Buka Keranjang Pembelian, kosong');
+        cartButton.setAttribute('aria-label', `${t('cartLabel')}, 0`);
       }
     }
 
@@ -2400,7 +2613,9 @@
       const { entries, totalQty, subtotal, shipping, isFreeShipping, total } = getCartTotals();
 
       drawerItemSummary.textContent =
-        totalQty > 0 ? `${totalQty} botol di keranjang` : 'Belum ada pesanan';
+        totalQty > 0
+          ? t('drawerCount').replace('{n}', totalQty)
+          : t('drawerEmpty');
 
       if (totalQty === 0) {
         emptyCartState.hidden = false;
@@ -2418,24 +2633,25 @@
       const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_MIN) * 100));
       shippingBarFill.style.width = `${progress}%`;
       if (isFreeShipping) {
-        shippingBarText.textContent = 'Selamat! Pesanan HAUSKU Anda mendapatkan Gratis Ongkir.';
+        shippingBarText.textContent = t('freeShipAchieved');
       } else {
         const remaining = FREE_SHIPPING_MIN - subtotal;
-        shippingBarText.textContent = `Tambah ${formatRupiah(remaining)} lagi untuk Gratis Ongkir!`;
+        shippingBarText.textContent = t('freeShipRemaining').replace('{amount}', formatRupiah(remaining));
       }
 
       cartItemsList.innerHTML = entries
-        .map(
-          ({ product, qty }) => `
+        .map(({ product, qty }) => {
+          const localized = getLocalizedProduct(product);
+          return `
             <div class="cart-item">
               <img src="${product.image}" alt="${product.name}" class="cart-item-img" />
               <div class="cart-item-info">
                 <div class="cart-item-top">
                   <div>
                     <h4 class="cart-item-name">${product.name}</h4>
-                    <span class="cart-item-meta">${product.volume} &bull; ${formatRupiah(product.price)}</span>
+                    <span class="cart-item-meta">${localized.volume} &bull; ${formatRupiah(product.price)}</span>
                   </div>
-                  <button type="button" class="remove-item-btn" data-action="remove" data-id="${product.id}" aria-label="Hapus ${product.name}">
+                  <button type="button" class="remove-item-btn" data-action="remove" data-id="${product.id}" aria-label="${t('removeAria')} ${product.name}">
                     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5m-6.5 0l.7 10a1.5 1.5 0 0 0 1.5 1.5h4.6a1.5 1.5 0 0 0 1.5-1.5l.7-10"/>
                     </svg>
@@ -2443,21 +2659,21 @@
                 </div>
                 <div class="cart-item-bottom">
                   <div class="qty-stepper">
-                    <button type="button" class="qty-btn" data-action="dec" data-id="${product.id}" aria-label="Kurangi">&minus;</button>
+                    <button type="button" class="qty-btn" data-action="dec" data-id="${product.id}" aria-label="${t('decAria')}">&minus;</button>
                     <span class="qty-count">${qty}</span>
-                    <button type="button" class="qty-btn" data-action="inc" data-id="${product.id}" aria-label="Tambah">+</button>
+                    <button type="button" class="qty-btn" data-action="inc" data-id="${product.id}" aria-label="${t('incAria')}">+</button>
                   </div>
                   <span class="cart-item-subtotal">${formatRupiah(product.price * qty)}</span>
                 </div>
               </div>
             </div>
-          `
-        )
+          `;
+        })
         .join('');
 
       summaryQty.textContent = totalQty;
       summarySubtotal.textContent = formatRupiah(subtotal);
-      summaryShipping.textContent = shipping === 0 ? 'GRATIS' : formatRupiah(shipping);
+      summaryShipping.textContent = shipping === 0 ? t('freeText') : formatRupiah(shipping);
       summaryTotal.textContent = formatRupiah(total);
     }
 
@@ -2995,8 +3211,280 @@
       }
     });
 
-    renderAll();
-    renderAuthHeader();
+    /* ==========================================================================
+       SEARCH PRODUCT & BAHASA INDONESIA / ENGLISH (ID / EN)
+       ========================================================================== */
+    const LANG_KEY = 'hausku_lang_v1';
+
+    const I18N = {
+      id: {
+        cartLabel: 'Keranjang',
+        searchPlaceholder: 'Cari produk botol...',
+        heroEyebrow: 'Fresh Bottled Beverages • Kemasan 1 Botol',
+        heroTitle: 'Segarnya HAUSKU, Langsung dalam 1 Botol.',
+        heroSubtitle: 'Diracik segar setiap pagi dari buah, matcha, dan bahan alami pilihan. Praktis dalam kemasan 1 botol dingin siap menemani harimu tanpa bahan pengawet.',
+        heroCta: 'Pilih Varian Botol',
+        heroPromo: 'Gratis ongkir min. Rp 50.000',
+        hl1Title: '100% Alami',
+        hl1Desc: 'Tanpa pengawet & pewarna',
+        hl2Title: 'Kemasan 1 Botol',
+        hl2Desc: 'Segel higienis 250–300 ml',
+        hl3Title: 'Kirim Dingin',
+        hl3Desc: 'Fresh dibuat hari ini',
+        catalogTitle: 'Menu Kemasan 1 Botol',
+        catalogDesc: 'Pilih varian favoritmu, klik tambah, dan selesaikan pesanan langsung lewat tombol keranjang di atas.',
+        catAll: 'Semua (6)',
+        addBtn: '+ Tambah',
+        perBottleUnit: '/ 1 botol',
+        qtyAria: 'Jumlah',
+        decAria: 'Kurangi',
+        incAria: 'Tambah',
+        removeAria: 'Hapus',
+        noSearchTitle: 'Produk tidak ditemukan',
+        noSearchDesc: 'Tidak ada varian botol HAUSKU yang cocok dengan pencarian "{q}".',
+        resetSearchBtn: 'Tampilkan Semua Botol',
+        footerTagline: 'Fresh 1-Bottle Beverages • Dibuat Segar Setiap Hari',
+        footerCopy: '© 2026 HAUSKU Indonesia. Semua kemasan botol higienis & siap minum.',
+        cartTitle: 'Keranjang Pembelian',
+        drawerCount: '{n} botol di keranjang',
+        drawerEmpty: 'Belum ada pesanan',
+        emptyCartTitle: 'Keranjang Masih Kosong',
+        emptyCartDesc: 'Yuk pilih minuman HAUSKU kemasan 1 botol favoritmu yang dingin dan menyegarkan!',
+        browseMenuBtn: 'Lihat Menu Botol',
+        freeShipAchieved: 'Selamat! Pesanan HAUSKU Anda mendapatkan Gratis Ongkir.',
+        freeShipRemaining: 'Tambah {amount} lagi untuk Gratis Ongkir!',
+        backToCart: 'Kembali ke Daftar Botol',
+        shippingInfoTitle: 'Data Pengiriman',
+        labelName: 'Nama Pemesan',
+        labelPhone: 'Nomor WhatsApp',
+        labelAddress: 'Alamat Pengiriman',
+        labelPayment: 'Metode Pembayaran',
+        payTransfer: 'Transfer Bank',
+        labelNotes: 'Catatan Pesanan (Opsional)',
+        subtotalLabel: 'Subtotal',
+        bottleUnitPlural: 'botol',
+        shippingLabel: 'Ongkos Kirim',
+        freeText: 'GRATIS',
+        totalLabel: 'Total Pembayaran',
+        clearCartBtn: 'Kosongkan',
+        proceedCheckoutBtn: 'Lanjut Pesan',
+        confirmOrderBtn: 'Konfirmasi Pesanan',
+        receiptTitle: 'Pesanan HAUSKU Diterima!',
+        receiptSubtitle: 'Pesanan botol segarmu sedang kami siapkan dalam keadaan dingin.',
+        copyOrderBtn: 'Salin Ringkasan',
+        waOrderBtn: 'Kirim ke WhatsApp',
+        newOrderBtn: 'Selesai & Pesan Lagi',
+        tabSignin: 'Sign In',
+        tabSignup: 'Daftar Baru',
+        authIdentifierLabel: 'Email atau No. WhatsApp',
+        authPasswordLabel: 'Kata Sandi',
+        authNameLabel: 'Nama Lengkap',
+        authPhoneOptLabel: 'Nomor WhatsApp (Opsional)',
+        authAddrOptLabel: 'Alamat Pengiriman (Opsional)',
+        authNewPasswordLabel: 'Buat Kata Sandi',
+        signupSubmitBtn: 'Daftar & Masuk',
+        accountHint: 'Data nama, nomor WhatsApp, dan alamat Anda akan terisi otomatis saat checkout keranjang.',
+        signoutBtn: 'Keluar (Sign Out)',
+        langSwitchedToast: 'Bahasa diubah ke Bahasa Indonesia',
+      },
+      en: {
+        cartLabel: 'Cart',
+        searchPlaceholder: 'Search bottled drinks...',
+        heroEyebrow: 'Fresh Bottled Beverages • Single-Bottle Pack',
+        heroTitle: 'HAUSKU Freshness, Ready in 1 Bottle.',
+        heroSubtitle: 'Freshly crafted every morning from real fruit, matcha, and natural ingredients. Chilled single-bottle convenience with zero preservatives.',
+        heroCta: 'Explore Bottled Menu',
+        heroPromo: 'Free delivery min. Rp 50.000',
+        hl1Title: '100% Natural',
+        hl1Desc: 'No preservatives or dyes',
+        hl2Title: '1-Bottle Pack',
+        hl2Desc: 'Hygienic sealed 250–300 ml',
+        hl3Title: 'Chilled Delivery',
+        hl3Desc: 'Made fresh daily',
+        catalogTitle: 'Single-Bottle Menu',
+        catalogDesc: 'Pick your favorite bottled drink, tap Add, and check out anytime via the glowing Cart button above.',
+        catAll: 'All (6)',
+        addBtn: '+ Add',
+        perBottleUnit: '/ 1 bottle',
+        qtyAria: 'Quantity',
+        decAria: 'Decrease',
+        incAria: 'Increase',
+        removeAria: 'Remove',
+        noSearchTitle: 'No products found',
+        noSearchDesc: 'No HAUSKU single-bottle variants matched "{q}".',
+        resetSearchBtn: 'Show All Bottles',
+        footerTagline: 'Fresh 1-Bottle Beverages • Crafted Fresh Daily',
+        footerCopy: '© 2026 HAUSKU Indonesia. Hygienically sealed & ready to drink.',
+        cartTitle: 'Shopping Cart',
+        drawerCount: '{n} bottle(s) in cart',
+        drawerEmpty: 'No items yet',
+        emptyCartTitle: 'Your Cart is Empty',
+        emptyCartDesc: 'Explore our chilled single-bottle HAUSKU drinks and add your favorites!',
+        browseMenuBtn: 'Browse Bottles',
+        freeShipAchieved: 'Awesome! Your HAUSKU order qualifies for Free Delivery.',
+        freeShipRemaining: 'Add {amount} more for Free Delivery!',
+        backToCart: 'Back to Cart Items',
+        shippingInfoTitle: 'Delivery Details',
+        labelName: 'Full Name',
+        labelPhone: 'WhatsApp Number',
+        labelAddress: 'Delivery Address',
+        labelPayment: 'Payment Method',
+        payTransfer: 'Bank Transfer',
+        labelNotes: 'Order Notes (Optional)',
+        subtotalLabel: 'Subtotal',
+        bottleUnitPlural: 'bottle(s)',
+        shippingLabel: 'Delivery Fee',
+        freeText: 'FREE',
+        totalLabel: 'Total Payment',
+        clearCartBtn: 'Clear',
+        proceedCheckoutBtn: 'Checkout',
+        confirmOrderBtn: 'Confirm Order',
+        receiptTitle: 'HAUSKU Order Received!',
+        receiptSubtitle: 'We are preparing your chilled single-bottle drinks right now.',
+        copyOrderBtn: 'Copy Summary',
+        waOrderBtn: 'Send via WhatsApp',
+        newOrderBtn: 'Done & Order Again',
+        tabSignin: 'Sign In',
+        tabSignup: 'Sign Up',
+        authIdentifierLabel: 'Email or WhatsApp Number',
+        authPasswordLabel: 'Password',
+        authNameLabel: 'Full Name',
+        authPhoneOptLabel: 'WhatsApp Number (Optional)',
+        authAddrOptLabel: 'Delivery Address (Optional)',
+        authNewPasswordLabel: 'Create Password',
+        signupSubmitBtn: 'Create Account & Sign In',
+        accountHint: 'Your name, WhatsApp number, and address will auto-fill during checkout.',
+        signoutBtn: 'Sign Out',
+        langSwitchedToast: 'Language switched to English',
+      },
+    };
+
+    const PRODUCT_I18N_EN = {
+      'green-detox': {
+        badge: 'Best Seller',
+        volume: '1 Bottle • 300 ml',
+        desc: 'Crisp green apple, organic celery, fresh lime squeeze, and pure forest honey.',
+      },
+      'matcha-oat': {
+        badge: 'Favorite',
+        volume: '1 Bottle • 250 ml',
+        desc: 'Japanese ceremonial Uji matcha swirled with creamy, lightly sweetened oat milk.',
+      },
+      'kiwi-mint': {
+        badge: 'Refreshing',
+        volume: '1 Bottle • 300 ml',
+        desc: 'Real fresh green kiwi juice with natural pulp and cooling garden mint.',
+      },
+      'honey-lemon': {
+        badge: 'Great Value',
+        volume: '1 Bottle • 300 ml',
+        desc: 'Freshly squeezed lemon, local lime, and natural raw honey packed with vitamin C.',
+      },
+      'melon-lychee': {
+        badge: 'New',
+        volume: '1 Bottle • 300 ml',
+        desc: 'Sweet honeydew melon paired with real lychee nectar and soft nata de coco.',
+      },
+      'avocado-pistachio': {
+        badge: 'Premium',
+        volume: '1 Bottle • 250 ml',
+        desc: 'Velvety butter avocado smoothie blended with roasted nutty pistachio notes.',
+      },
+    };
+
+    const headerCartLabel = document.getElementById('header-cart-label');
+    const productSearchForm = document.getElementById('product-search-form');
+    const productSearchInput = document.getElementById('product-search-input');
+    const searchClearBtn = document.getElementById('search-clear-btn');
+    const langBtnId = document.getElementById('lang-btn-id');
+    const langBtnEn = document.getElementById('lang-btn-en');
+
+    let currentLang = loadLanguage();
+    let searchQuery = '';
+
+    function loadLanguage() {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        return saved === 'en' ? 'en' : 'id';
+      } catch {
+        return 'id';
+      }
+    }
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.id[key] || key;
+    }
+
+    function getLocalizedProduct(product) {
+      if (currentLang === 'en' && PRODUCT_I18N_EN[product.id]) {
+        return {
+          badge: PRODUCT_I18N_EN[product.id].badge,
+          volume: PRODUCT_I18N_EN[product.id].volume,
+          desc: PRODUCT_I18N_EN[product.id].desc,
+        };
+      }
+      return {
+        badge: product.badge,
+        volume: product.volume,
+        desc: product.desc,
+      };
+    }
+
+    function applyLanguage(lang, notify = false) {
+      currentLang = lang === 'en' ? 'en' : 'id';
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
+      document.documentElement.lang = currentLang;
+
+      const isEn = currentLang === 'en';
+      langBtnId.classList.toggle('active', !isEn);
+      langBtnId.setAttribute('aria-pressed', String(!isEn));
+      langBtnEn.classList.toggle('active', isEn);
+      langBtnEn.setAttribute('aria-pressed', String(isEn));
+
+      if (headerCartLabel) headerCartLabel.textContent = t('cartLabel');
+      if (productSearchInput) productSearchInput.placeholder = t('searchPlaceholder');
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key && I18N[currentLang][key]) {
+          el.textContent = I18N[currentLang][key];
+        }
+      });
+
+      const heroTagVol = document.querySelector('.hero-floating-tag .tag-volume');
+      if (heroTagVol) heroTagVol.textContent = isEn ? '1 Bottle • 300 ml' : '1 Botol • 300 ml';
+
+      renderAll();
+      renderAuthHeader();
+      if (notify) showToast(t('langSwitchedToast'));
+    }
+
+    langBtnId.addEventListener('click', () => applyLanguage('id', true));
+    langBtnEn.addEventListener('click', () => applyLanguage('en', true));
+
+    productSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      searchClearBtn.hidden = searchQuery.length === 0;
+      renderProducts();
+    });
+
+    productSearchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      searchQuery = productSearchInput.value;
+      searchClearBtn.hidden = searchQuery.length === 0;
+      renderProducts();
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    searchClearBtn.addEventListener('click', () => {
+      searchQuery = '';
+      productSearchInput.value = '';
+      searchClearBtn.hidden = true;
+      renderProducts();
+      productSearchInput.focus();
+    });
+
+    applyLanguage(currentLang, false);
     loadProductsFromDatabase();
   </script>
 </body>
