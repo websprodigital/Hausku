@@ -530,19 +530,25 @@
     }
 
     /* ==========================================================================
-       AREA MEMBER / RESELLER HAUSKU (6 MENU PORTAL)
+       AREA MEMBER / RESELLER HAUSKU (HALAMAN PENUH + SIDEBAR KIRI COLLAPSIBLE)
        ========================================================================== */
-    .member-portal-card {
-      width: min(1040px, 96vw);
-      max-height: 90vh;
+    .member-portal-page {
+      width: 100%;
+      max-width: 1280px;
+      margin: 22px auto 48px;
+      padding: 0 20px;
+    }
+
+    .member-portal-shell {
       display: flex;
       flex-direction: column;
+      min-height: calc(100vh - 140px);
       border-radius: var(--radius-xl);
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1.5px solid rgba(11, 51, 28, 0.14);
-      box-shadow: 0 24px 60px rgba(7, 36, 20, 0.22);
+      box-shadow: 0 18px 46px rgba(7, 36, 20, 0.12);
       overflow: hidden;
     }
 
@@ -555,6 +561,7 @@
       background: linear-gradient(135deg, #123c26 0%, #195434 100%);
       color: #ffffff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      flex-wrap: wrap;
     }
 
     .member-portal-brand {
@@ -619,11 +626,30 @@
       flex-shrink: 0;
     }
 
+    .member-back-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .member-back-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
     .member-signout-btn {
       padding: 8px 14px;
       border-radius: var(--radius-pill);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
       font-size: 0.8rem;
       font-weight: 700;
@@ -636,28 +662,78 @@
       border-color: rgba(255, 255, 255, 0.45);
     }
 
-    .member-portal-header .icon-close-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.26);
-    }
-
     .member-portal-body {
       display: grid;
-      grid-template-columns: 260px 1fr;
-      min-height: 0;
+      grid-template-columns: 272px 1fr;
       flex: 1;
-      overflow: hidden;
+      min-height: 540px;
+      transition: grid-template-columns 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .member-portal-body.sidebar-collapsed {
+      grid-template-columns: 74px 1fr;
     }
 
     .member-nav {
       background: #f5faf7;
       border-right: 1px solid var(--border-soft);
-      padding: 16px 12px;
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .member-sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 10px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(11, 51, 28, 0.08);
+    }
+
+    .member-sidebar-heading {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .member-sidebar-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(11, 51, 28, 0.14);
+      background: #ffffff;
+      color: var(--green-950);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease, transform 0.24s ease;
+    }
+
+    .member-sidebar-toggle:hover {
+      background: #e6f6ec;
+      border-color: rgba(22, 163, 74, 0.35);
+    }
+
+    .member-portal-body.sidebar-collapsed .member-sidebar-head {
+      justify-content: center;
+    }
+
+    .member-portal-body.sidebar-collapsed .member-sidebar-heading {
+      display: none;
+    }
+
+    .member-portal-body.sidebar-collapsed .member-sidebar-toggle svg {
+      transform: rotate(180deg);
     }
 
     .member-nav-btn {
@@ -665,16 +741,25 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1px solid transparent;
       border-radius: var(--radius-md);
       background: transparent;
       color: var(--green-950);
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
       transition: all 0.18s ease;
+    }
+
+    .member-portal-body.sidebar-collapsed .member-nav-btn {
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .member-portal-body.sidebar-collapsed .member-nav-label {
+      display: none;
     }
 
     .member-nav-btn:hover {
@@ -688,15 +773,20 @@
     }
 
     .member-nav-icon {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background: rgba(22, 163, 74, 0.12);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.92rem;
       flex-shrink: 0;
+    }
+
+    .member-nav-icon svg {
+      width: 17px;
+      height: 17px;
+      display: block;
     }
 
     .member-nav-btn.active .member-nav-icon {
@@ -2564,8 +2654,117 @@
     </section>
   </main>
 
+  <!-- Area Member / Reseller HAUSKU (Halaman Berikutnya, Tanpa Pop-up) -->
+  <section class="member-portal-page" id="member-portal-page" aria-labelledby="member-portal-title" hidden>
+    <div class="member-portal-shell">
+      <div class="member-portal-header">
+        <div class="member-portal-brand">
+          <div class="member-avatar-badge" id="member-avatar-badge">HK</div>
+          <div>
+            <h2 class="member-portal-title" id="member-portal-title">Area Member / Reseller HAUSKU</h2>
+            <p class="member-portal-subtitle" id="member-portal-subtitle">
+              <span id="member-greeting-name">Reseller HAUSKU</span>
+              <span class="member-tier-pill" id="member-tier-pill">Gold Reseller</span>
+            </p>
+          </div>
+        </div>
+        <div class="member-header-actions">
+          <button type="button" class="member-back-btn" id="close-member-portal-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+            <span>Kembali ke Toko</span>
+          </button>
+          <button type="button" class="member-signout-btn" id="member-signout-btn">Keluar (Sign Out)</button>
+        </div>
+      </div>
+
+      <div class="member-portal-body" id="member-portal-body">
+        <aside class="member-nav" id="member-nav" aria-label="Menu Area Member &amp; Reseller">
+          <div class="member-sidebar-head">
+            <span class="member-sidebar-heading">Menu Reseller</span>
+            <button type="button" class="member-sidebar-toggle" id="member-sidebar-toggle" aria-label="Perkecil atau Perbesar Menu" aria-expanded="true" title="Perkecil / Perbesar Menu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" class="member-nav-btn active" data-member-tab="dashboard" title="Dashboard Ringkasan">
+            <span class="member-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+                <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+              </svg>
+            </span>
+            <span class="member-nav-label">Dashboard Ringkasan</span>
+          </button>
+
+          <button type="button" class="member-nav-btn" data-member-tab="marketing-kit" title="Marketing Kit (Bahan Promosi)">
+            <span class="member-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 11 18-5v12L3 14v-3z"/>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+              </svg>
+            </span>
+            <span class="member-nav-label">Marketing Kit (Bahan Promosi)</span>
+          </button>
+
+          <button type="button" class="member-nav-btn" data-member-tab="orders-tracking" title="Menu Pemesanan &amp; Tracking">
+            <span class="member-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16.5 9.4 7.55 4.24"/>
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.29 7 12 12 20.71 7"/>
+                <line x1="12" y1="22" x2="12" y2="12"/>
+              </svg>
+            </span>
+            <span class="member-nav-label">Menu Pemesanan &amp; Tracking</span>
+          </button>
+
+          <button type="button" class="member-nav-btn" data-member-tab="finance-reward" title="Laporan Keuangan &amp; Reward">
+            <span class="member-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/>
+                <path d="m19 9-5 5-4-4-3 3"/>
+              </svg>
+            </span>
+            <span class="member-nav-label">Laporan Keuangan &amp; Reward</span>
+          </button>
+
+          <button type="button" class="member-nav-btn" data-member-tab="help-community" title="Bantuan &amp; Komunitas">
+            <span class="member-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </span>
+            <span class="member-nav-label">Bantuan &amp; Komunitas</span>
+          </button>
+
+          <button type="button" class="member-nav-btn" data-member-tab="total-bonus" title="Total Bonus penjualan">
+            <span class="member-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+              </svg>
+            </span>
+            <span class="member-nav-label">Total Bonus penjualan</span>
+          </button>
+        </aside>
+
+        <section class="member-content" id="member-content" tabindex="0">
+          <!-- Rendered dynamically by renderMemberSection() -->
+        </section>
+      </div>
+    </div>
+  </section>
+
   <!-- Minimal Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
         <strong>HAUSKU</strong>
@@ -2783,65 +2982,6 @@
         <p class="account-hint" data-i18n="accountHint">Data nama, nomor WhatsApp, dan alamat Anda akan terisi otomatis saat checkout keranjang.</p>
         <button type="button" class="btn-primary w-full" id="open-member-portal-btn" style="margin-bottom: 10px;">Buka Area Member / Reseller</button>
         <button type="button" class="btn-ghost-danger w-full" id="signout-btn" data-i18n="signoutBtn">Keluar (Sign Out)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Area Member / Reseller HAUSKU Modal (6 Menu) -->
-  <div class="modal-backdrop" id="member-portal-modal" role="dialog" aria-modal="true" aria-labelledby="member-portal-title" hidden>
-    <div class="member-portal-card">
-      <div class="member-portal-header">
-        <div class="member-portal-brand">
-          <div class="member-avatar-badge" id="member-avatar-badge">HK</div>
-          <div>
-            <h2 class="member-portal-title" id="member-portal-title">Area Member / Reseller HAUSKU</h2>
-            <p class="member-portal-subtitle" id="member-portal-subtitle">
-              <span id="member-greeting-name">Reseller HAUSKU</span>
-              <span class="member-tier-pill" id="member-tier-pill">Gold Reseller</span>
-            </p>
-          </div>
-        </div>
-        <div class="member-header-actions">
-          <button type="button" class="member-signout-btn" id="member-signout-btn">Keluar (Sign Out)</button>
-          <button type="button" class="icon-close-btn" id="close-member-portal-btn" aria-label="Tutup Area Member">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="member-portal-body">
-        <nav class="member-nav" aria-label="Menu Area Member &amp; Reseller">
-          <button type="button" class="member-nav-btn active" data-member-tab="dashboard">
-            <span class="member-nav-icon">📊</span>
-            <span>Dashboard Ringkasan</span>
-          </button>
-          <button type="button" class="member-nav-btn" data-member-tab="marketing-kit">
-            <span class="member-nav-icon">📣</span>
-            <span>Marketing Kit (Bahan Promosi)</span>
-          </button>
-          <button type="button" class="member-nav-btn" data-member-tab="orders-tracking">
-            <span class="member-nav-icon">📦</span>
-            <span>Menu Pemesanan &amp; Tracking</span>
-          </button>
-          <button type="button" class="member-nav-btn" data-member-tab="finance-reward">
-            <span class="member-nav-icon">🏆</span>
-            <span>Laporan Keuangan &amp; Reward</span>
-          </button>
-          <button type="button" class="member-nav-btn" data-member-tab="help-community">
-            <span class="member-nav-icon">💬</span>
-            <span>Bantuan &amp; Komunitas</span>
-          </button>
-          <button type="button" class="member-nav-btn" data-member-tab="total-bonus">
-            <span class="member-nav-icon">💰</span>
-            <span>Total Bonus penjualan</span>
-          </button>
-        </nav>
-
-        <section class="member-content" id="member-content" tabindex="0">
-          <!-- Rendered dynamically by renderMemberSection() -->
-        </section>
       </div>
     </div>
   </div>
@@ -3813,7 +3953,11 @@
     /* ==========================================================================
        AREA MEMBER / RESELLER HAUSKU (6 MENU INTERAKTIF)
        ========================================================================== */
-    const memberPortalModal = document.getElementById('member-portal-modal');
+    const memberPortalPage = document.getElementById('member-portal-page');
+    const storeMainEl = document.getElementById('top');
+    const siteFooterEl = document.getElementById('site-footer');
+    const memberPortalBody = document.getElementById('member-portal-body');
+    const memberSidebarToggle = document.getElementById('member-sidebar-toggle');
     const closeMemberPortalBtn = document.getElementById('close-member-portal-btn');
     const memberSignoutBtn = document.getElementById('member-signout-btn');
     const memberContentEl = document.getElementById('member-content');
@@ -3912,9 +4056,10 @@
       const tier = totalBottles >= 300 ? 'Platinum Reseller' : totalBottles >= 150 ? 'Gold Reseller' : 'Silver Reseller';
       const nextTarget = totalBottles >= 300 ? 500 : totalBottles >= 150 ? 300 : 150;
       const progressPct = Math.min(100, Math.round((totalBottles / nextTarget) * 100));
-      const referralSlug = ((currentUser?.name || 'HAUSKU').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 8) || 'HAUSKU');
-      const referralCode = `HAUSKU-${referralSlug}`;
-      const referralLink = `https://tokohausku.online/?ref=${encodeURIComponent(referralCode)}`;
+      const firstWord = (currentUser?.name || 'widya').trim().split(/\s+/)[0] || 'widya';
+      const referralSlug = firstWord.toLowerCase().replace(/[^a-z0-9]/g, '') || 'widya';
+      const referralCode = referralSlug.toUpperCase();
+      const referralLink = `https://tokohausku.online/${encodeURIComponent(referralSlug)}`;
       return {
         orders,
         totalBottles,
@@ -4261,23 +4406,31 @@
     function openMemberPortal(initialTab = 'dashboard') {
       closeAuthModal();
       renderMemberSection(initialTab);
-      memberPortalModal.hidden = false;
+      if (storeMainEl) storeMainEl.hidden = true;
+      if (siteFooterEl) siteFooterEl.hidden = true;
+      memberPortalPage.hidden = false;
       signinButton.setAttribute('aria-expanded', 'true');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function closeMemberPortal() {
-      memberPortalModal.hidden = true;
+      memberPortalPage.hidden = true;
+      if (storeMainEl) storeMainEl.hidden = false;
+      if (siteFooterEl) siteFooterEl.hidden = false;
       signinButton.setAttribute('aria-expanded', 'false');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    memberSidebarToggle?.addEventListener('click', () => {
+      const collapsed = memberPortalBody.classList.toggle('sidebar-collapsed');
+      memberSidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+    });
 
     memberNavButtons.forEach((btn) => {
       btn.addEventListener('click', () => renderMemberSection(btn.dataset.memberTab));
     });
 
     closeMemberPortalBtn.addEventListener('click', closeMemberPortal);
-    memberPortalModal.addEventListener('click', (e) => {
-      if (e.target === memberPortalModal) closeMemberPortal();
-    });
 
     memberSignoutBtn.addEventListener('click', () => {
       saveSession(null);
@@ -4291,8 +4444,8 @@
     demoResellerBtn?.addEventListener('click', () => {
       const demoUser = {
         id: 'RES-8801',
-        name: 'Rina Reseller HAUSKU',
-        identifier: 'reseller@tokohausku.online',
+        name: 'Widya Laksmi',
+        identifier: 'widya@tokohausku.online',
         phone: '081234567890',
         address: 'Jl. Kemang Raya No. 21, Jakarta Selatan',
         role: 'reseller'
@@ -4306,8 +4459,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!memberPortalModal.hidden) closeMemberPortal();
-        else if (!authModal.hidden) closeAuthModal();
+        if (!authModal.hidden) closeAuthModal();
         else if (!receiptModal.hidden) receiptModal.hidden = true;
         else if (cartDrawer.classList.contains('open')) closeDrawer();
       }
