@@ -1,0 +1,22 @@
+{
+  "name": "hausku",
+  "version": "1.0.0",
+  "description": "Website Order Keranjang & Database Minuman Segar HAUSKU Kemasan 1 Botol",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "hausku",
+    "beverages",
+    "ecommerce",
+    "shopping-cart",
+    "database"
+  ],
+  "author": "websprodigital",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

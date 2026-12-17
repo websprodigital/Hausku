@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "brand": "HAUSKU",
+    "tagline": "Minuman Segar Kemasan 1 Botol",
+    "version": "1.0.0",
+    "currency": "IDR",
+    "freeShippingMin": 50000,
+    "shippingFee": 8000,
+    "whatsappNumber": "",
+    "updatedAt": "2026-12-17T00:00:00.000Z"
+  },
+  "orderSeq": 0,
+  "products": [
+    {
+      "id": "green-detox",
+      "name": "Green Detox Apple",
+      "category": "cold-pressed",
+      "volume": "1 Botol • 300 ml",
+      "price": 18000,
+      "stock": 50,
+      "badge": "Terlaris",
+      "desc": "Perpaduan apel hijau segar, seledri organik, perasan jeruk nipis, dan madu hutan alami.",
+      "image": "assets/green_detox.jpg",
+      "active": true
+    },
+    {
+      "id": "matcha-oat",
+      "name": "Matcha Oat Latte",
+      "category": "creamy",
+      "volume": "1 Botol • 250 ml",
+      "price": 22000,
+      "stock": 40,
+      "badge": "Favorit",
+      "desc": "Matcha ceremonial Uji Jepang berpadu susu oat creamy lembut dengan manis yang pas.",
+      "image": "assets/matcha_oat.jpg",
+      "active": true
+    },
+    {
+      "id": "kiwi-mint",
+      "name": "Kiwi Mint Splash",
+      "category": "fruity",
+      "volume": "1 Botol • 300 ml",
+      "price": 19000,
+      "stock": 45,
+      "badge": "Segar",
+      "desc": "Sari buah kiwi segar dengan potongan bulir asli dan aroma daun mint dingin menyegarkan.",
+      "image": "assets/kiwi_mint.jpg",
+      "active": true
+    },
+    {
+      "id": "honey-lemon",
+      "name": "Honey Lemon Lime",
+      "category": "cold-pressed",
+      "volume": "1 Botol • 300 ml",
+      "price": 15000,
+      "stock": 60,
+      "badge": "Hemat",
+      "desc": "Perasan lemon segar, jeruk nipis lokal, dan madu murni pilihan kaya vitamin C.",
+      "image": "assets/honey_lemon.jpg",
+      "active": true
+    },
+    {
+      "id": "melon-lychee",
+      "name": "Melon Lychee Fresh",
+      "category": "fruity",
+      "volume": "1 Botol • 300 ml",
+      "price": 17000,
+      "stock": 45,
+      "badge": "Baru",
+      "desc": "Sari melon hijau manis dipadukan leci asli dan potongan nata de coco kenyal di dalam botol.",
+      "image": "assets/melon_lychee.jpg",
+      "active": true
+    },
+    {
+      "id": "avocado-pistachio",
+      "name": "Avocado Pistachio Cream",
+      "category": "creamy",
+      "volume": "1 Botol • 250 ml",
+      "price": 24000,
+      "stock": 35,
+      "badge": "Premium",
+      "desc": "Alpukat mentega pilihan yang lembut berpadu gurihnya kacang pistachio panggang.",
+      "image": "assets/avocado_pistachio.jpg",
+      "active": true
+    }
+  ],
+  "orders": []
+}

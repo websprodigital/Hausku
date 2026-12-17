@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAUSKU — Minuman Segar Kemasan 1 Botol | Order Keranjang</title>
+  <meta name="description" content="Pesan minuman segar HAUSKU kemasan 1 botol siap minum. Dibuat segar setiap hari dengan bahan alami pilihan. Order cepat lewat keranjang belanja." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2C14 2 6 10.8 6 17.2C6 21.8 9.6 25.5 14 25.5C18.4 25.5 22 21.8 22 17.2C22 10.8 14 2 14 2Z' fill='%2316a34a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Top Menu: HANYA Nama Merk HAUSKU & Tombol Keranjang Pembelian -->
+  <header class="sticky-header" id="top-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo" id="brand-logo" aria-label="HAUSKU Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 3C14 3 6.5 11.2 6.5 17.2C6.5 21.5 9.85 25 14 25C18.15 25 21.5 21.5 21.5 17.2C21.5 11.2 14 3 14 3Z" fill="url(#leafGrad)"/>
+            <path d="M14 9.5V21.5M14 14.5L17.8 11.8M14 17.5L10.5 15.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="leafGrad" x1="6.5" y1="3" x2="21.5" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4ade80"/>
+                <stop offset="1" stop-color="#15803d"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">HAUSKU</span>
+      </a>
+
+      <button type="button" class="cart-trigger" id="cart-button" aria-label="Buka Keranjang Pembelian" aria-controls="cart-drawer" aria-expanded="false">
+        <span class="cart-edge-glow" aria-hidden="true"></span>
+        <span class="cart-pulse-ring" aria-hidden="true"></span>
+        <span class="cart-trigger-surface">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"></circle>
+            <circle cx="18" cy="20" r="1.5"></circle>
+            <path d="M2.5 3.5h2.8l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6l1.5-7.7H6.2"></path>
+          </svg>
+          <span class="cart-label">Keranjang</span>
+          <span class="cart-count-badge" id="cart-count-badge">0</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Fresh Bottled Beverages • Kemasan 1 Botol</p>
+          <h1 class="hero-title">Segarnya HAUSKU, Langsung dalam 1 Botol.</h1>
+          <p class="hero-subtitle">
+            Diracik segar setiap pagi dari buah, matcha, dan bahan alami pilihan. Praktis dalam kemasan 1 botol dingin siap menemani harimu tanpa bahan pengawet.
+          </p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn-primary" id="hero-cta-menu">
+              <span>Pilih Varian Botol</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 4v12m0 0l-4.5-4.5M10 16l4.5-4.5"/>
+              </svg>
+            </a>
+            <div class="hero-promo-note">
+              <span class="promo-dot" aria-hidden="true"></span>
+              <span>Gratis ongkir min. Rp 50.000</span>
+            </div>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <strong>100% Alami</strong>
+              <span>Tanpa pengawet &amp; pewarna</span>
+            </div>
+            <div class="highlight-divider" aria-hidden="true"></div>
+            <div class="highlight-item">
+              <strong>Kemasan 1 Botol</strong>
+              <span>Segel higienis 250–300 ml</span>
+            </div>
+            <div class="highlight-divider" aria-hidden="true"></div>
+            <div class="highlight-item">
+              <strong>Kirim Dingin</strong>
+              <span>Fresh dibuat hari ini</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-showcase-card">
+            <img src="assets/green_detox.jpg" alt="Botol minuman segar HAUSKU Green Detox Apple kemasan 1 botol 300 ml" class="hero-bottle-img" />
+            <div class="hero-floating-tag">
+              <span class="tag-volume">1 Botol • 300 ml</span>
+              <strong>Green Detox Apple</strong>
+              <span class="tag-price">Rp 18.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog-section" id="katalog">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 class="section-title">Menu Kemasan 1 Botol</h2>
+            <p class="section-desc">Pilih varian favoritmu, klik tambah, dan selesaikan pesanan langsung lewat tombol keranjang di atas.</p>
+          </div>
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Filter kategori minuman">
+            <button type="button" class="cat-tab active" data-category="semua" role="tab" aria-selected="true">Semua (6)</button>
+            <button type="button" class="cat-tab" data-category="cold-pressed" role="tab" aria-selected="false">Cold-Pressed</button>
+            <button type="button" class="cat-tab" data-category="creamy" role="tab" aria-selected="false">Creamy Oat</button>
+            <button type="button" class="cat-tab" data-category="fruity" role="tab" aria-selected="false">Fresh Fruity</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>HAUSKU</strong>
+        <span>Fresh 1-Bottle Beverages • Dibuat Segar Setiap Hari</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 HAUSKU Indonesia. Semua kemasan botol higienis &amp; siap minum.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <!-- Slide-Over Keranjang Pembelian Drawer -->
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Keranjang Pembelian</h2>
+        <p class="drawer-subtitle" id="drawer-item-summary">0 botol dipilih</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-cart-btn" aria-label="Tutup Keranjang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-bar-wrap" id="shipping-bar-wrap" hidden>
+      <div class="shipping-bar-text" id="shipping-bar-text"></div>
+      <div class="shipping-bar-track">
+        <div class="shipping-bar-fill" id="shipping-bar-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <!-- View 1: Cart Items -->
+      <div id="cart-view">
+        <div class="empty-cart-state" id="empty-cart-state">
+          <div class="empty-cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8h12l1.5 6.5a5 5 0 0 1 2.5 4.3V37a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5V18.8a5 5 0 0 1 2.5-4.3L18 8Z"/>
+              <path d="M17 8h14"/>
+              <path d="M19 24h10"/>
+              <path d="M21 29h6"/>
+            </svg>
+          </div>
+          <h3>Keranjang Masih Kosong</h3>
+          <p>Yuk pilih minuman HAUSKU kemasan 1 botol favoritmu yang dingin dan menyegarkan!</p>
+          <button type="button" class="btn-secondary" id="browse-menu-btn">Lihat Menu Botol</button>
+        </div>
+
+        <div class="cart-items-list" id="cart-items-list"></div>
+      </div>
+
+      <!-- View 2: Checkout Form -->
+      <form id="checkout-form" class="checkout-form" hidden novalidate>
+        <button type="button" class="back-to-cart-btn" id="back-to-cart-btn">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.5 5l-5 5 5 5"/>
+          </svg>
+          <span>Kembali ke Daftar Botol</span>
+        </button>
+
+        <h3 class="checkout-section-heading">Data Pengiriman</h3>
+
+        <div class="form-group">
+          <label for="customer-name">Nama Pemesan <span class="req">*</span></label>
+          <input type="text" id="customer-name" name="name" placeholder="Contoh: Rina Sari" required autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-phone">Nomor WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="customer-phone" name="phone" placeholder="Contoh: 081234567890" required autocomplete="tel" />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-address">Alamat Pengiriman <span class="req">*</span></label>
+          <textarea id="customer-address" name="address" rows="3" placeholder="Jl. Melati No. 12, RT 02/RW 04, Jakarta Selatan" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Metode Pembayaran</label>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="QRIS" checked />
+              <span>QRIS</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Transfer Bank" />
+              <span>Transfer Bank</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="COD (Bayar di Tempat)" />
+              <span>COD</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-notes">Catatan Pesanan (Opsional)</label>
+          <input type="text" id="customer-notes" name="notes" placeholder="Misal: Minta sangat dingin / kurangi manis" />
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </div>
+
+    <!-- Drawer Footer Summary -->
+    <div class="drawer-footer" id="drawer-footer" hidden>
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>Subtotal (<span id="summary-qty">0</span> botol)</span>
+          <span id="summary-subtotal">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Ongkos Kirim</span>
+          <span id="summary-shipping">Rp 8.000</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total Pembayaran</span>
+          <strong id="summary-total">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="drawer-footer-actions" id="cart-step-actions">
+        <button type="button" class="btn-ghost-danger" id="clear-cart-btn">Kosongkan</button>
+        <button type="button" class="btn-primary flex-1" id="proceed-checkout-btn">Lanjut Pesan</button>
+      </div>
+
+      <div class="drawer-footer-actions" id="checkout-step-actions" hidden>
+        <button type="submit" form="checkout-form" class="btn-primary w-full" id="confirm-order-btn">
+          Konfirmasi Pesanan
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Order Confirmation Receipt Modal -->
+  <div class="modal-backdrop" id="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-title" hidden>
+    <div class="receipt-card">
+      <div class="receipt-check" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 14.5l5.2 5.2L22 9"/>
+        </svg>
+      </div>
+      <h2 id="receipt-title">Pesanan HAUSKU Diterima!</h2>
+      <p class="receipt-subtitle">Pesanan botol segarmu sedang kami siapkan dalam keadaan dingin.</p>
+
+      <div class="receipt-details" id="receipt-details"></div>
+
+      <div class="receipt-actions">
+        <button type="button" class="btn-secondary" id="copy-order-btn">Salin Ringkasan</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="wa-order-link">Kirim ke WhatsApp</a>
+      </div>
+      <button type="button" class="receipt-done-btn" id="new-order-btn">Selesai &amp; Pesan Lagi</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
