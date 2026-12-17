@@ -32,9 +32,13 @@ jobs:
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -p "$FTP_PORT" "$FTP_SERVER" << 'EOF'
           set ftp:ssl-allow no
           set ftp:passive-mode yes
-          set net:timeout 25
-          set net:max-retries 3
-          mirror --reverse --verbose --overwrite \
+          set ftp:use-epsv no
+          set net:timeout 45
+          set net:max-retries 4
+          set net:reconnect-interval-base 5
+          set mirror:parallel-transfer-count 1
+          put -O /public_html/ index.html
+          mirror --reverse --only-newer --verbose \
             --exclude-glob .git* \
             --exclude-glob .git/** \
             --exclude-glob .github/** \
