@@ -488,6 +488,586 @@
       color: var(--text-muted);
     }
 
+    .auth-demo-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 12px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .auth-demo-divider::before,
+    .auth-demo-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(11, 51, 28, 0.12);
+    }
+
+    .btn-demo-reseller {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(22, 163, 74, 0.35);
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      color: var(--green-950);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-demo-reseller:hover {
+      transform: translateY(-1px);
+      border-color: var(--green-500);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.14);
+    }
+
+    /* ==========================================================================
+       AREA MEMBER / RESELLER HAUSKU (6 MENU PORTAL)
+       ========================================================================== */
+    .member-portal-card {
+      width: min(1040px, 96vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(11, 51, 28, 0.14);
+      box-shadow: 0 24px 60px rgba(7, 36, 20, 0.22);
+      overflow: hidden;
+    }
+
+    .member-portal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      background: linear-gradient(135deg, #123c26 0%, #195434 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .member-portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .member-avatar-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+      color: #072414;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .member-portal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .member-portal-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.84);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .member-tier-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #dcfce7;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .member-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .member-signout-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .member-signout-btn:hover {
+      background: rgba(239, 68, 68, 0.85);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .member-portal-header .icon-close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .member-portal-body {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .member-nav {
+      background: #f5faf7;
+      border-right: 1px solid var(--border-soft);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .member-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--green-950);
+      font-size: 0.87rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .member-nav-btn:hover {
+      background: rgba(22, 163, 74, 0.08);
+    }
+
+    .member-nav-btn.active {
+      background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.22);
+    }
+
+    .member-nav-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(22, 163, 74, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .member-nav-btn.active .member-nav-icon {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .member-content {
+      padding: 22px 24px;
+      overflow-y: auto;
+      background: #ffffff;
+    }
+
+    .member-section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .member-section-head h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--green-950);
+    }
+
+    .member-section-head p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .member-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .member-kpi-card {
+      padding: 15px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+      border: 1px solid rgba(11, 51, 28, 0.1);
+      box-shadow: 0 4px 14px rgba(11, 51, 28, 0.04);
+    }
+
+    .member-kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .member-kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--green-950);
+      line-height: 1.15;
+    }
+
+    .member-kpi-sub {
+      margin-top: 5px;
+      font-size: 0.75rem;
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .member-panel-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #f8fbf9;
+      border: 1px solid rgba(11, 51, 28, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .member-panel-box h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--green-950);
+    }
+
+    .referral-copy-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .referral-copy-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(22, 163, 74, 0.28);
+      background: #ffffff;
+      color: var(--green-950);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-member-primary {
+      padding: 9px 16px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+      color: #ffffff;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-member-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.24);
+    }
+
+    .btn-member-outline {
+      padding: 8px 14px;
+      border: 1.5px solid rgba(21, 128, 61, 0.3);
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--green-950);
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-member-outline:hover {
+      background: #f0fdf4;
+      border-color: #16a34a;
+    }
+
+    .marketing-kit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .kit-asset-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid rgba(11, 51, 28, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kit-asset-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+      background: #f6fbf8;
+      border-radius: var(--radius-sm);
+      padding: 6px;
+    }
+
+    .kit-asset-card strong {
+      font-size: 0.86rem;
+      color: var(--green-950);
+    }
+
+    .promo-copy-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .promo-copy-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 1px solid rgba(11, 51, 28, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .promo-copy-item p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .tracking-order-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid rgba(11, 51, 28, 0.12);
+      margin-bottom: 12px;
+    }
+
+    .tracking-order-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tracking-status-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .tracking-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tracking-step {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: #f1f7f3;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .tracking-step.done {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid rgba(22, 163, 74, 0.25);
+    }
+
+    .reward-progress-bar {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background: #e2efe7;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .reward-progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #22c55e 0%, #15803d 100%);
+      transition: width 0.35s ease;
+    }
+
+    .member-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .member-table th,
+    .member-table td {
+      padding: 10px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(11, 51, 28, 0.08);
+    }
+
+    .member-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    .bonus-hero-banner {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #123c26 0%, #166534 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .bonus-hero-amount {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+    }
+
+    .faq-item {
+      border: 1px solid rgba(11, 51, 28, 0.1);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.87rem;
+      color: var(--green-950);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 14px 12px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .member-portal-body {
+        grid-template-columns: 1fr;
+      }
+
+      .member-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding: 10px 12px;
+      }
+
+      .member-nav-btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .member-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .marketing-kit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tracking-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .marketing-kit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ==========================================================================
        TOMBOL KERANJANG: Bersinar sisi-Nya & Berdenyut saat ada Order Pembelian
        ========================================================================== */
@@ -2190,13 +2770,78 @@
           <p class="form-error" id="signup-error" role="alert" hidden></p>
           <button type="submit" class="btn-primary w-full" id="signup-submit-btn" style="margin-top: 12px;" data-i18n="signupSubmitBtn">Daftar &amp; Masuk</button>
         </form>
+        <div class="auth-demo-divider">atau akses cepat reseller</div>
+        <button type="button" class="btn-demo-reseller" id="demo-reseller-btn">
+          <span>🌿</span>
+          <span>Masuk Demo Reseller (1-Klik)</span>
+        </button>
       </div>
 
       <!-- Signed-in Account View -->
       <div id="auth-account-view" hidden>
         <div class="account-summary-box" id="account-summary-box"></div>
         <p class="account-hint" data-i18n="accountHint">Data nama, nomor WhatsApp, dan alamat Anda akan terisi otomatis saat checkout keranjang.</p>
+        <button type="button" class="btn-primary w-full" id="open-member-portal-btn" style="margin-bottom: 10px;">Buka Area Member / Reseller</button>
         <button type="button" class="btn-ghost-danger w-full" id="signout-btn" data-i18n="signoutBtn">Keluar (Sign Out)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Area Member / Reseller HAUSKU Modal (6 Menu) -->
+  <div class="modal-backdrop" id="member-portal-modal" role="dialog" aria-modal="true" aria-labelledby="member-portal-title" hidden>
+    <div class="member-portal-card">
+      <div class="member-portal-header">
+        <div class="member-portal-brand">
+          <div class="member-avatar-badge" id="member-avatar-badge">HK</div>
+          <div>
+            <h2 class="member-portal-title" id="member-portal-title">Area Member / Reseller HAUSKU</h2>
+            <p class="member-portal-subtitle" id="member-portal-subtitle">
+              <span id="member-greeting-name">Reseller HAUSKU</span>
+              <span class="member-tier-pill" id="member-tier-pill">Gold Reseller</span>
+            </p>
+          </div>
+        </div>
+        <div class="member-header-actions">
+          <button type="button" class="member-signout-btn" id="member-signout-btn">Keluar (Sign Out)</button>
+          <button type="button" class="icon-close-btn" id="close-member-portal-btn" aria-label="Tutup Area Member">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="member-portal-body">
+        <nav class="member-nav" aria-label="Menu Area Member &amp; Reseller">
+          <button type="button" class="member-nav-btn active" data-member-tab="dashboard">
+            <span class="member-nav-icon">📊</span>
+            <span>Dashboard Ringkasan</span>
+          </button>
+          <button type="button" class="member-nav-btn" data-member-tab="marketing-kit">
+            <span class="member-nav-icon">📣</span>
+            <span>Marketing Kit (Bahan Promosi)</span>
+          </button>
+          <button type="button" class="member-nav-btn" data-member-tab="orders-tracking">
+            <span class="member-nav-icon">📦</span>
+            <span>Menu Pemesanan &amp; Tracking</span>
+          </button>
+          <button type="button" class="member-nav-btn" data-member-tab="finance-reward">
+            <span class="member-nav-icon">🏆</span>
+            <span>Laporan Keuangan &amp; Reward</span>
+          </button>
+          <button type="button" class="member-nav-btn" data-member-tab="help-community">
+            <span class="member-nav-icon">💬</span>
+            <span>Bantuan &amp; Komunitas</span>
+          </button>
+          <button type="button" class="member-nav-btn" data-member-tab="total-bonus">
+            <span class="member-nav-icon">💰</span>
+            <span>Total Bonus penjualan</span>
+          </button>
+        </nav>
+
+        <section class="member-content" id="member-content" tabindex="0">
+          <!-- Rendered dynamically by renderMemberSection() -->
+        </section>
       </div>
     </div>
   </div>
@@ -2981,6 +3626,10 @@
       signinError.hidden = true;
       signupError.hidden = true;
       if (currentUser) {
+        openMemberPortal('dashboard');
+        return;
+      }
+      if (false) {
         authModalTitle.textContent = 'Akun HAUSKU';
         authModalSubtitle.textContent = 'Anda sudah masuk ke akun pelanggan HAUSKU.';
         authGuestView.hidden = true;
@@ -3073,6 +3722,7 @@
       renderAuthHeader();
       signinForm.reset();
       closeAuthModal();
+      openMemberPortal('dashboard');
       showToast(`Selamat datang kembali, ${authenticatedUser.name}!`);
     });
 
@@ -3142,6 +3792,7 @@
       renderAuthHeader();
       signupForm.reset();
       closeAuthModal();
+      openMemberPortal('dashboard');
       showToast(`Akun HAUSKU berhasil dibuat. Halo, ${registeredUser.name}!`);
     });
 
@@ -3159,9 +3810,504 @@
       showToast('Anda telah keluar dari akun HAUSKU.');
     });
 
+    /* ==========================================================================
+       AREA MEMBER / RESELLER HAUSKU (6 MENU INTERAKTIF)
+       ========================================================================== */
+    const memberPortalModal = document.getElementById('member-portal-modal');
+    const closeMemberPortalBtn = document.getElementById('close-member-portal-btn');
+    const memberSignoutBtn = document.getElementById('member-signout-btn');
+    const memberContentEl = document.getElementById('member-content');
+    const memberAvatarBadge = document.getElementById('member-avatar-badge');
+    const memberGreetingName = document.getElementById('member-greeting-name');
+    const memberTierPill = document.getElementById('member-tier-pill');
+    const demoResellerBtn = document.getElementById('demo-reseller-btn');
+    const openMemberPortalBtn = document.getElementById('open-member-portal-btn');
+    const memberNavButtons = Array.from(document.querySelectorAll('.member-nav-btn'));
+
+    const BONUS_PER_BOTTLE = 2500;
+    const BASELINE_RESELLER_BOTTLES = 148;
+    const LOCAL_WITHDRAWALS_KEY = 'hausku_withdrawals_v1';
+    let activeMemberTab = 'dashboard';
+
+    function loadLocalWithdrawals() {
+      try {
+        const raw = localStorage.getItem(LOCAL_WITHDRAWALS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalWithdrawals(list) {
+      try {
+        localStorage.setItem(LOCAL_WITHDRAWALS_KEY, JSON.stringify(list));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function getAllMemberOrders() {
+      let localOrders = [];
+      try {
+        const raw = localStorage.getItem(LOCAL_ORDERS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) localOrders = parsed;
+      } catch {
+        localOrders = [];
+      }
+
+      const sampleOrders = [
+        {
+          orderId: 'HSK-882410',
+          customerName: currentUser ? currentUser.name : 'Reseller HAUSKU',
+          createdAt: '2026-12-15T09:30:00.000Z',
+          totalQty: 24,
+          totalPrice: 432000,
+          status: 'Dalam Pengiriman Kurir',
+          stepIndex: 2,
+          items: [
+            { name: 'Matcha Oat', qty: 12 },
+            { name: 'Green Detox', qty: 12 }
+          ]
+        },
+        {
+          orderId: 'HSK-881905',
+          customerName: currentUser ? currentUser.name : 'Reseller HAUSKU',
+          createdAt: '2026-12-11T14:15:00.000Z',
+          totalQty: 36,
+          totalPrice: 612000,
+          status: 'Terkirim',
+          stepIndex: 3,
+          items: [
+            { name: 'Honey Lemon', qty: 18 },
+            { name: 'Kiwi Mint', qty: 18 }
+          ]
+        }
+      ];
+
+      const formattedLocal = localOrders.map((o) => ({
+        orderId: o.orderId || ('HSK-' + Date.now().toString().slice(-6)),
+        customerName: o.customer?.name || (currentUser ? currentUser.name : 'Member HAUSKU'),
+        createdAt: o.createdAt || new Date().toISOString(),
+        totalQty: Number(o.totalQty) || 1,
+        totalPrice: Number(o.totalPrice) || 0,
+        status: 'Dikemas Dingin',
+        stepIndex: 1,
+        items: Array.isArray(o.items) ? o.items : []
+      }));
+
+      return [...formattedLocal, ...sampleOrders];
+    }
+
+    function getMemberMetrics() {
+      const orders = getAllMemberOrders();
+      const orderBottles = orders.reduce((sum, o) => sum + (Number(o.totalQty) || 0), 0);
+      const totalBottles = BASELINE_RESELLER_BOTTLES + orderBottles;
+      const totalBonus = totalBottles * BONUS_PER_BOTTLE;
+      const withdrawals = loadLocalWithdrawals();
+      const withdrawnAmount = withdrawals.reduce((sum, w) => sum + (Number(w.amount) || 0), 0);
+      const availableBonus = Math.max(0, totalBonus - withdrawnAmount);
+      const rewardPoints = totalBottles * 10;
+      const tier = totalBottles >= 300 ? 'Platinum Reseller' : totalBottles >= 150 ? 'Gold Reseller' : 'Silver Reseller';
+      const nextTarget = totalBottles >= 300 ? 500 : totalBottles >= 150 ? 300 : 150;
+      const progressPct = Math.min(100, Math.round((totalBottles / nextTarget) * 100));
+      const referralSlug = ((currentUser?.name || 'HAUSKU').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 8) || 'HAUSKU');
+      const referralCode = `HAUSKU-${referralSlug}`;
+      const referralLink = `https://tokohausku.online/?ref=${encodeURIComponent(referralCode)}`;
+      return {
+        orders,
+        totalBottles,
+        totalBonus,
+        withdrawnAmount,
+        availableBonus,
+        rewardPoints,
+        tier,
+        nextTarget,
+        progressPct,
+        referralCode,
+        referralLink,
+        withdrawals
+      };
+    }
+
+    async function copyMemberText(text, label) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(`${label} berhasil disalin!`);
+      } catch {
+        showToast(`${label}: ${text}`);
+      }
+    }
+
+    function renderMemberSection(tabName) {
+      activeMemberTab = tabName || 'dashboard';
+      memberNavButtons.forEach((btn) => {
+        const isActive = btn.dataset.memberTab === activeMemberTab;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+      });
+
+      const m = getMemberMetrics();
+      if (currentUser) {
+        memberAvatarBadge.textContent = getInitials(currentUser.name);
+        memberGreetingName.textContent = `${currentUser.name} (${currentUser.identifier})`;
+      }
+      memberTierPill.textContent = m.tier;
+
+      if (activeMemberTab === 'dashboard') {
+        const activeOrdersCount = m.orders.filter((o) => o.stepIndex < 3).length;
+        memberContentEl.innerHTML = `
+          <div class="member-section-head">
+            <div>
+              <h3>Dashboard Ringkasan</h3>
+              <p>Pantau performa penjualan botol HAUSKU, pesanan aktif, dan saldo bonus Anda.</p>
+            </div>
+            <button type="button" class="btn-member-primary" data-jump-tab="total-bonus">Lihat Total Bonus</button>
+          </div>
+          <div class="member-kpi-grid">
+            <div class="member-kpi-card">
+              <div class="member-kpi-label">Total Botol Terjual</div>
+              <div class="member-kpi-value">${m.totalBottles} Botol</div>
+              <div class="member-kpi-sub">+${m.orders[0]?.totalQty || 12} botol minggu ini</div>
+            </div>
+            <div class="member-kpi-card">
+              <div class="member-kpi-label">Total Bonus Penjualan</div>
+              <div class="member-kpi-value">${formatRupiah(m.totalBonus)}</div>
+              <div class="member-kpi-sub">Komisi ${formatRupiah(BONUS_PER_BOTTLE)}/botol</div>
+            </div>
+            <div class="member-kpi-card">
+              <div class="member-kpi-label">Pesanan Aktif</div>
+              <div class="member-kpi-value">${activeOrdersCount} Order</div>
+              <div class="member-kpi-sub">Cold-chain siap kirim</div>
+            </div>
+            <div class="member-kpi-card">
+              <div class="member-kpi-label">Poin Reward</div>
+              <div class="member-kpi-value">${m.rewardPoints.toLocaleString('id-ID')} Pts</div>
+              <div class="member-kpi-sub">${m.tier}</div>
+            </div>
+          </div>
+          <div class="member-panel-box">
+            <h4>Link Referral Reseller Anda (${escapeHtml(m.referralCode)})</h4>
+            <div class="referral-copy-row">
+              <input type="text" class="referral-copy-input" readonly value="${escapeHtml(m.referralLink)}" aria-label="Link Referral HAUSKU" />
+              <button type="button" class="btn-member-primary" id="dash-copy-ref-btn">Salin Link Referral</button>
+              <button type="button" class="btn-member-outline" data-jump-tab="marketing-kit">Buka Marketing Kit</button>
+            </div>
+          </div>
+          <div class="member-panel-box">
+            <h4>Akses Cepat Menu Member</h4>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn-member-outline" data-jump-tab="orders-tracking">Lacak Pengiriman (${m.orders.length})</button>
+              <button type="button" class="btn-member-outline" data-jump-tab="finance-reward">Cek Progress Reward (${m.progressPct}%)</button>
+              <button type="button" class="btn-member-outline" data-jump-tab="help-community">Gabung Grup Reseller</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('dash-copy-ref-btn')?.addEventListener('click', () => copyMemberText(m.referralLink, 'Link referral'));
+      } else if (activeMemberTab === 'marketing-kit') {
+        const promoTexts = [
+          {
+            title: 'Caption WhatsApp Story / Broadcast',
+            text: `Butuh yang segar & sehat hari ini? Cobain HAUSKU kemasan 1 botol dingin (Matcha Oat, Honey Lemon, Green Detox)! Order lewat link resmi: ${m.referralLink}`
+          },
+          {
+            title: 'Caption Instagram Reels / TikTok',
+            text: `1 botol HAUSKU = mood balik lagi! Dibuat fresh tiap hari tanpa pengawet. Klik link ${m.referralLink} buat pilih varian favoritmu.`
+          }
+        ];
+        memberContentEl.innerHTML = `
+          <div class="member-section-head">
+            <div>
+              <h3>Marketing Kit (Bahan Promosi)</h3>
+              <p>Gunakan materi foto produk resmi dan teks promosi siap posting untuk meningkatkan penjualan.</p>
+            </div>
+          </div>
+          <div class="member-panel-box">
+            <h4>Teks Promosi Siap Salin</h4>
+            <div class="promo-copy-list">
+              ${promoTexts.map((p, idx) => `
+                <div class="promo-copy-item">
+                  <div>
+                    <strong style="display:block;font-size:0.82rem;color:var(--green-950);margin-bottom:3px;">${escapeHtml(p.title)}</strong>
+                    <p>${escapeHtml(p.text)}</p>
+                  </div>
+                  <button type="button" class="btn-member-primary copy-promo-btn" data-promo-idx="${idx}" style="flex-shrink:0;">Salin Teks</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="member-panel-box">
+            <h4>Aset Foto Produk Kemasan 1 Botol (Siap Unduh)</h4>
+            <div class="marketing-kit-grid">
+              ${PRODUCTS.map((prod) => `
+                <div class="kit-asset-card">
+                  <img src="${prod.image}" alt="${escapeHtml(prod.name)}" />
+                  <strong>${escapeHtml(prod.name)} (${escapeHtml(prod.volume)})</strong>
+                  <a class="btn-member-outline" href="${prod.image}" download="hausku-${prod.id}.webp">Unduh Foto</a>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        memberContentEl.querySelectorAll('.copy-promo-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.promoIdx);
+            copyMemberText(promoTexts[idx].text, promoTexts[idx].title);
+          });
+        });
+      } else if (activeMemberTab === 'orders-tracking') {
+        const steps = ['Pesanan Diterima', 'Dikemas Dingin', 'Dalam Pengiriman', 'Terkirim'];
+        memberContentEl.innerHTML = `
+          <div class="member-section-head">
+            <div>
+              <h3>Menu Pemesanan &amp; Tracking</h3>
+              <p>Pantau status pesanan Anda dan lakukan pemesanan ulang kemasan 1 botol dengan cepat.</p>
+            </div>
+            <button type="button" class="btn-member-primary" id="member-new-order-btn">+ Pesan Botol Baru</button>
+          </div>
+          ${m.orders.map((order) => `
+            <div class="tracking-order-card">
+              <div class="tracking-order-top">
+                <div>
+                  <strong style="color:var(--green-950);font-size:0.95rem;">${escapeHtml(order.orderId)}</strong>
+                  <span style="font-size:0.8rem;color:var(--text-muted);margin-left:8px;">${order.totalQty} botol • ${formatRupiah(order.totalPrice)}</span>
+                </div>
+                <span class="tracking-status-badge">${escapeHtml(order.status)}</span>
+              </div>
+              <div style="font-size:0.81rem;color:var(--text-muted);">
+                Item: ${order.items.map((it) => `${escapeHtml(it.name)} (${it.qty}x)`).join(', ') || 'Paket Botol HAUSKU'}
+              </div>
+              <div class="tracking-steps">
+                ${steps.map((st, idx) => `<div class="tracking-step ${idx <= order.stepIndex ? 'done' : ''}">${idx <= order.stepIndex ? '✓ ' : ''}${st}</div>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        `;
+        document.getElementById('member-new-order-btn')?.addEventListener('click', () => {
+          closeMemberPortal();
+          document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      } else if (activeMemberTab === 'finance-reward') {
+        const omzet = m.totalBottles * 17500;
+        memberContentEl.innerHTML = `
+          <div class="member-section-head">
+            <div>
+              <h3>Laporan Keuangan &amp; Reward</h3>
+              <p>Ringkasan omzet penjualan, pencapaian tier reseller, dan keuntungan yang terbuka.</p>
+            </div>
+          </div>
+          <div class="member-panel-box">
+            <h4>Progress Tier: ${escapeHtml(m.tier)} (${m.totalBottles} / ${m.nextTarget} Botol)</h4>
+            <div class="reward-progress-bar">
+              <div class="reward-progress-fill" style="width:${m.progressPct}%;"></div>
+            </div>
+            <p style="margin:0;font-size:0.82rem;color:var(--text-muted);">
+              ${m.nextTarget - m.totalBottles > 0
+                ? `Butuh ${m.nextTarget - m.totalBottles} botol lagi untuk naik ke level berikutnya & mendapatkan gratis cooler bag + cashback.`
+                : 'Selamat! Anda telah mencapai target tier tertinggi dengan gratis ongkir prioritas.'}
+            </p>
+          </div>
+          <div class="member-panel-box">
+            <h4>Rekap Keuangan Bulanan</h4>
+            <table class="member-table">
+              <thead>
+                <tr>
+                  <th>Periode</th>
+                  <th>Terjual</th>
+                  <th>Estimasi Omzet</th>
+                  <th>Komisi Bersih</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Desember 2026 (Berjalan)</td>
+                  <td>${m.totalBottles} Botol</td>
+                  <td>${formatRupiah(omzet)}</td>
+                  <td><strong style="color:#15803d;">${formatRupiah(m.totalBonus)}</strong></td>
+                </tr>
+                <tr>
+                  <td>November 2026</td>
+                  <td>120 Botol</td>
+                  <td>${formatRupiah(2100000)}</td>
+                  <td><strong style="color:#15803d;">${formatRupiah(300000)}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (activeMemberTab === 'help-community') {
+        memberContentEl.innerHTML = `
+          <div class="member-section-head">
+            <div>
+              <h3>Bantuan &amp; Komunitas</h3>
+              <p>Butuh bantuan stok, pengiriman dingin, atau tips jualan? Hubungi tim support &amp; komunitas resmi.</p>
+            </div>
+          </div>
+          <div class="member-panel-box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h4>Komunitas Reseller HAUSKU Indonesia</h4>
+              <p style="margin:0;font-size:0.83rem;color:var(--text-muted);">Dapatkan update promo mingguan, materi konten terbaru, dan diskusi bareng 1.200+ reseller.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn-member-primary" href="https://wa.me/6281200008888?text=Halo%20Admin%20HAUSKU%2C%20saya%20ingin%20gabung%20Komunitas%20Reseller" target="_blank" rel="noopener">Gabung Grup WhatsApp</a>
+              <a class="btn-member-outline" href="https://wa.me/6281200008888?text=Halo%20Support%20HAUSKU%2C%20saya%20butuh%20bantuan%20member" target="_blank" rel="noopener">Chat Admin Support</a>
+            </div>
+          </div>
+          <div class="member-panel-box">
+            <h4>Pertanyaan yang Sering Diajukan (FAQ)</h4>
+            <details class="faq-item" open>
+              <summary>Kapan bonus penjualan per botol dihitung dan bisa dicairkan?</summary>
+              <p>Setiap pembelian kemasan 1 botol lewat akun atau link referral Anda otomatis menambah bonus Rp 2.500/botol. Pencairan dapat diajukan kapan saja minimal Rp 50.000.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Bagaimana standar penyimpanan botol HAUSKU agar tetap segar?</summary>
+              <p>Simpan di chiller suhu 2–6°C. Produk HAUSKU bertahan hingga 5 hari dalam kondisi dingin tersegel.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Apakah boleh menggunakan foto produk di Marketing Kit untuk iklan?</summary>
+              <p>Ya, seluruh foto botol dan teks promosi di menu Marketing Kit bebas digunakan oleh member/reseller resmi HAUSKU.</p>
+            </details>
+          </div>
+        `;
+      } else if (activeMemberTab === 'total-bonus') {
+        memberContentEl.innerHTML = `
+          <div class="member-section-head">
+            <div>
+              <h3>Total Bonus penjualan</h3>
+              <p>Kelola saldo komisi penjualan botol Anda, hitung simulasi target, dan ajukan pencairan.</p>
+            </div>
+          </div>
+          <div class="bonus-hero-banner">
+            <div>
+              <span style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;color:#bbf7d0;font-weight:700;">Saldo Bonus Siap Cair</span>
+              <div class="bonus-hero-amount" id="bonus-available-display">${formatRupiah(m.availableBonus)}</div>
+              <div style="font-size:0.82rem;color:rgba(255,255,255,0.85);">
+                Total Terkumpul: <strong>${formatRupiah(m.totalBonus)}</strong> • Sudah Dicairkan: <strong>${formatRupiah(m.withdrawnAmount)}</strong>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.78rem;color:#bbf7d0;">Rate Komisi Aktif</div>
+              <strong style="font-size:1.15rem;">${formatRupiah(BONUS_PER_BOTTLE)} / botol</strong>
+            </div>
+          </div>
+          <div class="member-panel-box">
+            <h4>Simulasi Kalkulator Bonus Penjualan</h4>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;">
+              <input type="range" id="bonus-sim-range" min="10" max="1000" step="10" value="200" style="flex:1;min-width:180px;accent-color:#16a34a;" />
+              <div style="font-size:0.9rem;color:var(--green-950);">
+                <strong id="bonus-sim-bottles">200</strong> botol = <strong id="bonus-sim-result" style="color:#15803d;">${formatRupiah(200 * BONUS_PER_BOTTLE)}</strong>
+              </div>
+            </div>
+          </div>
+          <div class="member-panel-box">
+            <h4>Ajukan Pencairan Bonus</h4>
+            <form id="bonus-withdraw-form" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;">
+              <div>
+                <label for="withdraw-bank" style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:4px;">Rekening / E-Wallet</label>
+                <input type="text" id="withdraw-bank" class="referral-copy-input" style="width:100%;min-width:0;" placeholder="BCA / GoPay / OVO - No. Rekening" required />
+              </div>
+              <div>
+                <label for="withdraw-amount" style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:4px;">Nominal (Rp)</label>
+                <input type="number" id="withdraw-amount" class="referral-copy-input" style="width:100%;min-width:0;" min="50000" max="${m.availableBonus}" value="${Math.min(100000, m.availableBonus)}" required />
+              </div>
+              <button type="submit" class="btn-member-primary" ${m.availableBonus < 50000 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>Ajukan Cair</button>
+            </form>
+            ${m.withdrawals.length ? `
+              <div style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);">
+                <strong>Riwayat Pencairan:</strong>
+                ${m.withdrawals.slice(0, 3).map((w) => `${escapeHtml(w.bank)} (${formatRupiah(w.amount)})`).join(' • ')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+        const simRange = document.getElementById('bonus-sim-range');
+        const simBottles = document.getElementById('bonus-sim-bottles');
+        const simResult = document.getElementById('bonus-sim-result');
+        simRange?.addEventListener('input', () => {
+          const qty = Number(simRange.value) || 0;
+          simBottles.textContent = qty;
+          simResult.textContent = formatRupiah(qty * BONUS_PER_BOTTLE);
+        });
+        document.getElementById('bonus-withdraw-form')?.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const bank = document.getElementById('withdraw-bank').value.trim();
+          const amount = Number(document.getElementById('withdraw-amount').value);
+          if (!bank || !amount || amount < 50000 || amount > m.availableBonus) {
+            showToast('Nominal pencairan minimal Rp 50.000 dan tidak melebihi saldo.');
+            return;
+          }
+          const updated = [{ bank, amount, createdAt: new Date().toISOString() }, ...loadLocalWithdrawals()];
+          saveLocalWithdrawals(updated);
+          showToast(`Pengajuan pencairan ${formatRupiah(amount)} ke ${bank} berhasil dicatat!`);
+          renderMemberSection('total-bonus');
+        });
+      }
+
+      memberContentEl.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => renderMemberSection(btn.dataset.jumpTab));
+      });
+    }
+
+    function openMemberPortal(initialTab = 'dashboard') {
+      closeAuthModal();
+      renderMemberSection(initialTab);
+      memberPortalModal.hidden = false;
+      signinButton.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMemberPortal() {
+      memberPortalModal.hidden = true;
+      signinButton.setAttribute('aria-expanded', 'false');
+    }
+
+    memberNavButtons.forEach((btn) => {
+      btn.addEventListener('click', () => renderMemberSection(btn.dataset.memberTab));
+    });
+
+    closeMemberPortalBtn.addEventListener('click', closeMemberPortal);
+    memberPortalModal.addEventListener('click', (e) => {
+      if (e.target === memberPortalModal) closeMemberPortal();
+    });
+
+    memberSignoutBtn.addEventListener('click', () => {
+      saveSession(null);
+      renderAuthHeader();
+      closeMemberPortal();
+      showToast('Anda telah keluar dari Area Member HAUSKU.');
+    });
+
+    openMemberPortalBtn?.addEventListener('click', () => openMemberPortal('dashboard'));
+
+    demoResellerBtn?.addEventListener('click', () => {
+      const demoUser = {
+        id: 'RES-8801',
+        name: 'Rina Reseller HAUSKU',
+        identifier: 'reseller@tokohausku.online',
+        phone: '081234567890',
+        address: 'Jl. Kemang Raya No. 21, Jakarta Selatan',
+        role: 'reseller'
+      };
+      saveSession(demoUser);
+      renderAuthHeader();
+      closeAuthModal();
+      openMemberPortal('dashboard');
+      showToast('Masuk sebagai Demo Reseller HAUSKU!');
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!authModal.hidden) closeAuthModal();
+        if (!memberPortalModal.hidden) closeMemberPortal();
+        else if (!authModal.hidden) closeAuthModal();
         else if (!receiptModal.hidden) receiptModal.hidden = true;
         else if (cartDrawer.classList.contains('open')) closeDrawer();
       }
