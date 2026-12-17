@@ -1,11 +1,26 @@
 const express = require('express');
 const cors = require('cors');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DB_PATH = path.join(__dirname, 'database', 'hausku_db.json');
+
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+function verifyPassword(password, storedHash) {
+  const [salt, keyHex] = String(storedHash || '').split(':');
+  if (!salt || !keyHex) return false;
+  const derived = crypto.scryptSync(password, salt, 64);
+  const keyBuf = Buffer.from(keyHex, 'hex');
+  return keyBuf.length === derived.length && crypto.timingSafeEqual(keyBuf, derived);
+}
 
 // Optional GitHub Sync config (set env vars if hosting on a server and syncing DB commits back to GitHub)
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
@@ -258,6 +273,71 @@ app.get('/api/export/orders.csv', (_req, res) => {
     res.send(csv);
   } catch (err) {
     res.status(500).json({ error: 'Gagal mengekspor CSV.', details: err.message });
+  }
+});
+
+// Register customer account into database/hausku_db.json
+app.post('/api/auth/register', (req, res) => {
+  try {
+    const { name, identifier, phone, address, password } = req.body || {};
+    const cleanName = String(name || '').trim();
+    const cleanId = String(identifier || '').trim().toLowerCase();
+    const rawPass = String(password || '');
+
+    if (!cleanName || !cleanId || rawPass.length < 6) {
+      return res.status(400).json({ error: 'Nama, Email/WhatsApp, dan Kata Sandi (min. 6 karakter) wajib diisi.' });
+    }
+
+    const db = readDb();
+    db.users = Array.isArray(db.users) ? db.users : [];
+    const exists = db.users.find((u) => u.identifier === cleanId);
+    if (exists) {
+      return res.status(409).json({ error: 'Akun dengan Email/WhatsApp tersebut sudah terdaftar. Silakan Sign In.' });
+    }
+
+    const inferredPhone = String(phone || '').trim() || (/^[0-9+\-\s]{8,}$/.test(cleanId) ? cleanId : '');
+    const newUser = {
+      id: 'USR-' + crypto.randomBytes(4).toString('hex').toUpperCase(),
+      name: cleanName,
+      identifier: cleanId,
+      phone: inferredPhone,
+      address: String(address || '').trim(),
+      passwordHash: hashPassword(rawPass),
+      createdAt: new Date().toISOString(),
+    };
+
+    db.users.push(newUser);
+    writeDb(db);
+
+    const { passwordHash, ...safeUser } = newUser;
+    res.status(201).json({ ok: true, user: safeUser });
+  } catch (err) {
+    res.status(500).json({ error: 'Gagal mendaftarkan akun.', details: err.message });
+  }
+});
+
+// Sign In customer account against database/hausku_db.json
+app.post('/api/auth/login', (req, res) => {
+  try {
+    const { identifier, password } = req.body || {};
+    const cleanId = String(identifier || '').trim().toLowerCase();
+    const rawPass = String(password || '');
+
+    if (!cleanId || !rawPass) {
+      return res.status(400).json({ error: 'Email/WhatsApp dan Kata Sandi wajib diisi.' });
+    }
+
+    const db = readDb();
+    const users = Array.isArray(db.users) ? db.users : [];
+    const user = users.find((u) => u.identifier === cleanId);
+    if (!user || !verifyPassword(rawPass, user.passwordHash)) {
+      return res.status(401).json({ error: 'Email/WhatsApp atau Kata Sandi tidak sesuai.' });
+    }
+
+    const { passwordHash, ...safeUser } = user;
+    res.json({ ok: true, user: safeUser });
+  } catch (err) {
+    res.status(500).json({ error: 'Gagal memproses Sign In.', details: err.message });
   }
 });
 

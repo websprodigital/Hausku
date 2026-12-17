@@ -170,6 +170,224 @@
       line-height: 1;
     }
 
+    /* Header Right Menu Group: Sign In | Divider | Keranjang */
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-menu-divider {
+      width: 1.5px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 51, 28, 0.08) 0%,
+        rgba(11, 51, 28, 0.34) 50%,
+        rgba(11, 51, 28, 0.08) 100%
+      );
+      flex-shrink: 0;
+    }
+
+    .signin-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(11, 51, 28, 0.16);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--green-950);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(7, 36, 20, 0.06);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .signin-trigger:hover {
+      background: #ffffff;
+      border-color: var(--green-600);
+      color: var(--green-800);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.14);
+    }
+
+    .signin-trigger:active {
+      transform: scale(0.97);
+    }
+
+    .signin-trigger.is-signed-in {
+      background: var(--green-50);
+      border-color: rgba(22, 163, 74, 0.36);
+      padding: 7px 14px 7px 8px;
+    }
+
+    .signin-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .signin-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .signin-label {
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Auth Modal */
+    .auth-card {
+      width: min(430px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px 24px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 252, 248, 0.96) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(11, 51, 28, 0.14);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .auth-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .auth-card-header h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.36rem;
+      font-weight: 800;
+      color: var(--green-950);
+    }
+
+    .auth-card-header p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: #f1f7f3;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 9px 12px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab.active {
+      background: #ffffff;
+      color: var(--green-950);
+      box-shadow: 0 3px 10px rgba(7, 36, 20, 0.09);
+    }
+
+    .form-group input[type="email"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(22, 163, 74, 0.22);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input[type="email"]:focus,
+    .form-group input[type="password"]:focus {
+      outline: none;
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+    }
+
+    .account-summary-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--green-50);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .account-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .account-avatar-lg {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .account-meta-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-top: 1px solid rgba(11, 51, 28, 0.08);
+      font-size: 0.83rem;
+    }
+
+    .account-meta-line span { color: var(--text-muted); }
+    .account-meta-line strong { color: var(--green-950); text-align: right; }
+
+    .account-hint {
+      margin: 0 0 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
     /* ==========================================================================
        TOMBOL KERANJANG: Bersinar sisi-Nya & Berdenyut saat ada Order Pembelian
        ========================================================================== */
@@ -1442,16 +1660,36 @@
 
     @media (max-width: 600px) {
       .header-inner {
-        padding: 11px 16px;
+        padding: 11px 14px;
+        gap: 10px;
       }
 
       .brand-name {
-        font-size: 1.32rem;
+        font-size: 1.24rem;
+      }
+
+      .header-actions {
+        gap: 9px;
+      }
+
+      .header-menu-divider {
+        height: 22px;
+      }
+
+      .signin-trigger {
+        padding: 8px 12px;
+        font-size: 0.84rem;
+        gap: 6px;
+      }
+
+      .signin-trigger.is-signed-in {
+        padding: 6px 10px 6px 6px;
       }
 
       .cart-trigger-surface {
-        padding: 9px 14px;
-        font-size: 0.88rem;
+        padding: 8px 12px;
+        font-size: 0.84rem;
+        gap: 6px;
       }
 
       .hero-section {
@@ -1486,7 +1724,7 @@
   </style>
 </head>
 <body>
-  <!-- Sticky Top Menu: HANYA Nama Merk HAUSKU & Tombol Keranjang Pembelian -->
+  <!-- Sticky Top Menu: Nama Merk HAUSKU + Menu Sign In | Pemisah | Tombol Keranjang Pembelian -->
   <header class="sticky-header" id="top-header">
     <div class="header-inner">
       <a href="#top" class="brand-logo" id="brand-logo" aria-label="HAUSKU Beranda">
@@ -1505,19 +1743,32 @@
         <span class="brand-name">HAUSKU</span>
       </a>
 
-      <button type="button" class="cart-trigger" id="cart-button" aria-label="Buka Keranjang Pembelian" aria-controls="cart-drawer" aria-expanded="false">
-        <span class="cart-edge-glow" aria-hidden="true"></span>
-        <span class="cart-pulse-ring" aria-hidden="true"></span>
-        <span class="cart-trigger-surface">
-          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="20" r="1.5"></circle>
-            <circle cx="18" cy="20" r="1.5"></circle>
-            <path d="M2.5 3.5h2.8l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6l1.5-7.7H6.2"></path>
+      <div class="header-actions" role="navigation" aria-label="Menu Sign In dan Keranjang Pembelian">
+        <button type="button" class="signin-trigger" id="signin-button" aria-label="Sign In Akun HAUSKU" aria-controls="auth-modal" aria-expanded="false">
+          <span class="signin-avatar" id="signin-avatar" hidden></span>
+          <svg class="signin-icon" id="signin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="4"></circle>
+            <path d="M4.5 20.5c1.6-3.7 4.4-5.5 7.5-5.5s5.9 1.8 7.5 5.5"></path>
           </svg>
-          <span class="cart-label">Keranjang</span>
-          <span class="cart-count-badge" id="cart-count-badge">0</span>
-        </span>
-      </button>
+          <span class="signin-label" id="signin-label">Sign In</span>
+        </button>
+
+        <span class="header-menu-divider" id="header-menu-divider" aria-hidden="true"></span>
+
+        <button type="button" class="cart-trigger" id="cart-button" aria-label="Buka Keranjang Pembelian" aria-controls="cart-drawer" aria-expanded="false">
+          <span class="cart-edge-glow" aria-hidden="true"></span>
+          <span class="cart-pulse-ring" aria-hidden="true"></span>
+          <span class="cart-trigger-surface">
+            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5"></circle>
+              <circle cx="18" cy="20" r="1.5"></circle>
+              <path d="M2.5 3.5h2.8l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6l1.5-7.7H6.2"></path>
+            </svg>
+            <span class="cart-label">Keranjang</span>
+            <span class="cart-count-badge" id="cart-count-badge">0</span>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1740,6 +1991,76 @@
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="wa-order-link">Kirim ke WhatsApp</a>
       </div>
       <button type="button" class="receipt-done-btn" id="new-order-btn">Selesai &amp; Pesan Lagi</button>
+    </div>
+  </div>
+
+  <!-- Sign In / Daftar / Profil Akun Modal -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <div>
+          <h2 id="auth-modal-title">Sign In HAUSKU</h2>
+          <p id="auth-modal-subtitle">Masuk untuk menyimpan data pengiriman &amp; checkout lebih cepat.</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-auth-btn" aria-label="Tutup Sign In">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Guest View: Sign In / Daftar -->
+      <div id="auth-guest-view">
+        <div class="auth-tabs" role="tablist" aria-label="Pilih Masuk atau Daftar">
+          <button type="button" class="auth-tab active" id="tab-signin" data-auth-mode="signin" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="auth-tab" id="tab-signup" data-auth-mode="signup" role="tab" aria-selected="false">Daftar Baru</button>
+        </div>
+
+        <form id="signin-form" novalidate>
+          <div class="form-group">
+            <label for="signin-identifier">Email atau No. WhatsApp <span class="req">*</span></label>
+            <input type="text" id="signin-identifier" placeholder="Contoh: rina@email.com atau 081234567890" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="signin-password">Kata Sandi <span class="req">*</span></label>
+            <input type="password" id="signin-password" placeholder="Masukkan kata sandi" required autocomplete="current-password" />
+          </div>
+          <p class="form-error" id="signin-error" role="alert" hidden></p>
+          <button type="submit" class="btn-primary w-full" id="signin-submit-btn" style="margin-top: 12px;">Sign In</button>
+        </form>
+
+        <form id="signup-form" hidden novalidate>
+          <div class="form-group">
+            <label for="signup-name">Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="signup-name" placeholder="Contoh: Rina Sari" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="signup-identifier">Email atau No. WhatsApp <span class="req">*</span></label>
+            <input type="text" id="signup-identifier" placeholder="Contoh: rina@email.com atau 081234567890" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="signup-phone">Nomor WhatsApp (Opsional)</label>
+            <input type="tel" id="signup-phone" placeholder="Contoh: 081234567890" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="signup-address">Alamat Pengiriman (Opsional)</label>
+            <input type="text" id="signup-address" placeholder="Jl. Melati No. 12, Jakarta Selatan" />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Buat Kata Sandi <span class="req">*</span></label>
+            <input type="password" id="signup-password" placeholder="Minimal 6 karakter" required autocomplete="new-password" />
+          </div>
+          <p class="form-error" id="signup-error" role="alert" hidden></p>
+          <button type="submit" class="btn-primary w-full" id="signup-submit-btn" style="margin-top: 12px;">Daftar &amp; Masuk</button>
+        </form>
+      </div>
+
+      <!-- Signed-in Account View -->
+      <div id="auth-account-view" hidden>
+        <div class="account-summary-box" id="account-summary-box"></div>
+        <p class="account-hint">Data nama, nomor WhatsApp, dan alamat Anda akan terisi otomatis saat checkout keranjang.</p>
+        <button type="button" class="btn-ghost-danger w-full" id="signout-btn">Keluar (Sign Out)</button>
+      </div>
     </div>
   </div>
 
@@ -2366,7 +2687,10 @@
     });
 
     clearCartBtn.addEventListener('click', clearCart);
-    proceedCheckoutBtn.addEventListener('click', () => setDrawerStep('checkout'));
+    proceedCheckoutBtn.addEventListener('click', () => {
+      prefillCheckoutFromUser();
+      setDrawerStep('checkout');
+    });
     backToCartBtn.addEventListener('click', () => setDrawerStep('cart'));
     checkoutForm.addEventListener('submit', handleCheckoutSubmit);
 
@@ -2387,14 +2711,292 @@
       if (e.target === receiptModal) receiptModal.hidden = true;
     });
 
+    /* ==========================================================================
+       SIGN IN / DAFTAR / PROFIL AKUN HAUSKU
+       ========================================================================== */
+    const SESSION_KEY = 'hausku_session_v1';
+    const LOCAL_USERS_KEY = 'hausku_users_v1';
+
+    const signinButton = document.getElementById('signin-button');
+    const signinAvatar = document.getElementById('signin-avatar');
+    const signinIcon = document.getElementById('signin-icon');
+    const signinLabel = document.getElementById('signin-label');
+    const authModal = document.getElementById('auth-modal');
+    const closeAuthBtn = document.getElementById('close-auth-btn');
+    const authModalTitle = document.getElementById('auth-modal-title');
+    const authModalSubtitle = document.getElementById('auth-modal-subtitle');
+    const authGuestView = document.getElementById('auth-guest-view');
+    const authAccountView = document.getElementById('auth-account-view');
+    const accountSummaryBox = document.getElementById('account-summary-box');
+    const tabSignin = document.getElementById('tab-signin');
+    const tabSignup = document.getElementById('tab-signup');
+    const signinForm = document.getElementById('signin-form');
+    const signupForm = document.getElementById('signup-form');
+    const signinError = document.getElementById('signin-error');
+    const signupError = document.getElementById('signup-error');
+    const signoutBtn = document.getElementById('signout-btn');
+
+    let currentUser = loadSession();
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveSession(user) {
+      currentUser = user;
+      try {
+        if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+        else localStorage.removeItem(SESSION_KEY);
+      } catch {}
+    }
+
+    function loadLocalUsers() {
+      try {
+        const raw = localStorage.getItem(LOCAL_USERS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalUsers(users) {
+      try {
+        localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+      } catch {}
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'H').trim().split(/\s+/).filter(Boolean);
+      return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('') || 'H';
+    }
+
+    function renderAuthHeader() {
+      if (currentUser) {
+        const firstName = String(currentUser.name || 'Akun').trim().split(/\s+/)[0];
+        signinButton.classList.add('is-signed-in');
+        signinAvatar.textContent = getInitials(currentUser.name);
+        signinAvatar.hidden = false;
+        signinIcon.hidden = true;
+        signinLabel.textContent = firstName;
+        signinButton.setAttribute('aria-label', `Akun ${currentUser.name}`);
+      } else {
+        signinButton.classList.remove('is-signed-in');
+        signinAvatar.hidden = true;
+        signinIcon.hidden = false;
+        signinLabel.textContent = 'Sign In';
+        signinButton.setAttribute('aria-label', 'Sign In Akun HAUSKU');
+      }
+    }
+
+    function setAuthTab(mode) {
+      const isSignin = mode === 'signin';
+      tabSignin.classList.toggle('active', isSignin);
+      tabSignup.classList.toggle('active', !isSignin);
+      tabSignin.setAttribute('aria-selected', String(isSignin));
+      tabSignup.setAttribute('aria-selected', String(!isSignin));
+      signinForm.hidden = !isSignin;
+      signupForm.hidden = isSignin;
+      signinError.hidden = true;
+      signupError.hidden = true;
+    }
+
+    function openAuthModal() {
+      signinError.hidden = true;
+      signupError.hidden = true;
+      if (currentUser) {
+        authModalTitle.textContent = 'Akun HAUSKU';
+        authModalSubtitle.textContent = 'Anda sudah masuk ke akun pelanggan HAUSKU.';
+        authGuestView.hidden = true;
+        authAccountView.hidden = false;
+        accountSummaryBox.innerHTML = `
+          <div class="account-profile-row">
+            <div class="account-avatar-lg">${escapeHtml(getInitials(currentUser.name))}</div>
+            <div>
+              <strong style="display:block;font-size:1.02rem;color:var(--green-950);">${escapeHtml(currentUser.name)}</strong>
+              <span style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(currentUser.identifier)}</span>
+            </div>
+          </div>
+          ${currentUser.phone ? `<div class="account-meta-line"><span>WhatsApp</span><strong>${escapeHtml(currentUser.phone)}</strong></div>` : ''}
+          ${currentUser.address ? `<div class="account-meta-line"><span>Alamat</span><strong>${escapeHtml(currentUser.address)}</strong></div>` : ''}
+        `;
+      } else {
+        authModalTitle.textContent = 'Sign In HAUSKU';
+        authModalSubtitle.textContent = 'Masuk untuk menyimpan data pengiriman & checkout lebih cepat.';
+        authGuestView.hidden = false;
+        authAccountView.hidden = true;
+        setAuthTab('signin');
+      }
+      authModal.hidden = false;
+      signinButton.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeAuthModal() {
+      authModal.hidden = true;
+      signinButton.setAttribute('aria-expanded', 'false');
+    }
+
+    function prefillCheckoutFromUser() {
+      if (!currentUser) return;
+      const nameEl = document.getElementById('customer-name');
+      const phoneEl = document.getElementById('customer-phone');
+      const addrEl = document.getElementById('customer-address');
+      if (nameEl && !nameEl.value.trim() && currentUser.name) nameEl.value = currentUser.name;
+      if (phoneEl && !phoneEl.value.trim() && currentUser.phone) phoneEl.value = currentUser.phone;
+      if (addrEl && !addrEl.value.trim() && currentUser.address) addrEl.value = currentUser.address;
+    }
+
+    signinForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const identifier = document.getElementById('signin-identifier').value.trim().toLowerCase();
+      const password = document.getElementById('signin-password').value;
+      if (!identifier || !password) {
+        signinError.textContent = 'Mohon isi Email/WhatsApp dan Kata Sandi.';
+        signinError.hidden = false;
+        return;
+      }
+      signinError.hidden = true;
+
+      let authenticatedUser = null;
+      let serverHandled = false;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password }),
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          serverHandled = true;
+          const payload = await res.json();
+          if (!res.ok) {
+            signinError.textContent = payload.error || 'Email/WhatsApp atau Kata Sandi tidak sesuai.';
+            signinError.hidden = false;
+            return;
+          }
+          authenticatedUser = payload.user;
+        }
+      } catch {
+        // Static / GitHub Pages fallback
+      }
+
+      if (!serverHandled) {
+        const users = loadLocalUsers();
+        const found = users.find((u) => u.identifier === identifier && u.password === password);
+        if (!found) {
+          signinError.textContent = 'Akun belum ditemukan atau kata sandi salah. Silakan pilih tab Daftar Baru.';
+          signinError.hidden = false;
+          return;
+        }
+        const { password: _pw, ...safeUser } = found;
+        authenticatedUser = safeUser;
+      }
+
+      saveSession(authenticatedUser);
+      renderAuthHeader();
+      signinForm.reset();
+      closeAuthModal();
+      showToast(`Selamat datang kembali, ${authenticatedUser.name}!`);
+    });
+
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const identifier = document.getElementById('signup-identifier').value.trim().toLowerCase();
+      const phone = document.getElementById('signup-phone').value.trim();
+      const address = document.getElementById('signup-address').value.trim();
+      const password = document.getElementById('signup-password').value;
+
+      if (!name || !identifier || password.length < 6) {
+        signupError.textContent = 'Nama, Email/WhatsApp, dan Kata Sandi (minimal 6 karakter) wajib diisi.';
+        signupError.hidden = false;
+        return;
+      }
+      signupError.hidden = true;
+
+      let registeredUser = null;
+      let serverHandled = false;
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, identifier, phone, address, password }),
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          serverHandled = true;
+          const payload = await res.json();
+          if (!res.ok) {
+            signupError.textContent = payload.error || 'Gagal mendaftar akun.';
+            signupError.hidden = false;
+            return;
+          }
+          registeredUser = payload.user;
+        }
+      } catch {
+        // Static / GitHub Pages fallback
+      }
+
+      if (!serverHandled) {
+        const users = loadLocalUsers();
+        if (users.some((u) => u.identifier === identifier)) {
+          signupError.textContent = 'Akun dengan Email/WhatsApp tersebut sudah terdaftar. Silakan Sign In.';
+          signupError.hidden = false;
+          return;
+        }
+        const inferredPhone = phone || (/^[0-9+\-\s]{8,}$/.test(identifier) ? identifier : '');
+        const localRecord = {
+          id: 'USR-' + Date.now().toString().slice(-6),
+          name,
+          identifier,
+          phone: inferredPhone,
+          address,
+          password,
+          createdAt: new Date().toISOString(),
+        };
+        users.push(localRecord);
+        saveLocalUsers(users);
+        const { password: _pw, ...safeUser } = localRecord;
+        registeredUser = safeUser;
+      }
+
+      saveSession(registeredUser);
+      renderAuthHeader();
+      signupForm.reset();
+      closeAuthModal();
+      showToast(`Akun HAUSKU berhasil dibuat. Halo, ${registeredUser.name}!`);
+    });
+
+    signinButton.addEventListener('click', openAuthModal);
+    closeAuthBtn.addEventListener('click', closeAuthModal);
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeAuthModal();
+    });
+    tabSignin.addEventListener('click', () => setAuthTab('signin'));
+    tabSignup.addEventListener('click', () => setAuthTab('signup'));
+    signoutBtn.addEventListener('click', () => {
+      saveSession(null);
+      renderAuthHeader();
+      closeAuthModal();
+      showToast('Anda telah keluar dari akun HAUSKU.');
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!receiptModal.hidden) receiptModal.hidden = true;
+        if (!authModal.hidden) closeAuthModal();
+        else if (!receiptModal.hidden) receiptModal.hidden = true;
         else if (cartDrawer.classList.contains('open')) closeDrawer();
       }
     });
 
     renderAll();
+    renderAuthHeader();
     loadProductsFromDatabase();
   </script>
 </body>

@@ -157,6 +157,74 @@ textarea {
   line-height: 1;
 }
 
+/* Header Right Menu Group: Sign In | Divider | Keranjang */
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-menu-divider {
+  width: 1.5px;
+  height: 26px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 51, 28, 0.08) 0%,
+    rgba(11, 51, 28, 0.34) 50%,
+    rgba(11, 51, 28, 0.08) 100%
+  );
+  flex-shrink: 0;
+}
+
+.signin-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(11, 51, 28, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--green-950);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(7, 36, 20, 0.06);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signin-trigger:hover {
+  background: #ffffff;
+  border-color: var(--green-600);
+  color: var(--green-800);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.14);
+}
+
+.signin-trigger.is-signed-in {
+  background: var(--green-50);
+  border-color: rgba(22, 163, 74, 0.36);
+  padding: 7px 14px 7px 8px;
+}
+
+.signin-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.signin-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.signin-label { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 /* ==========================================================================
    TOMBOL KERANJANG: Bersinar sisi-Nya & Berdenyut saat ada Order
    ========================================================================== */

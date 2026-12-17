@@ -9,6 +9,16 @@ CREATE TABLE IF NOT EXISTS store_settings (
   updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS users (
+  id            VARCHAR(48) PRIMARY KEY,
+  name          VARCHAR(120) NOT NULL,
+  identifier    VARCHAR(160) NOT NULL UNIQUE,
+  phone         VARCHAR(32),
+  address       TEXT,
+  password_hash TEXT NOT NULL,
+  created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS products (
   id            VARCHAR(64) PRIMARY KEY,
   name          VARCHAR(120) NOT NULL,
